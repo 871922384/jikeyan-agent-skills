@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "name": "jikeyan-agent-skills",
+  "version": "1.0.0",
+  "generated_at": "2026-12-12",
+  "license": "MIT",
+  "homepage": "https://global.jikeyan.cn/en/",
+  "repository": "https://github.com/871922384/jikeyan-agent-skills",
+  "install": {
+    "skills_cli": "npx skills add 871922384/jikeyan-agent-skills",
+    "claude_code_marketplace": "/plugin marketplace add 871922384/jikeyan-agent-skills",
+    "git_clone": "git clone https://github.com/871922384/jikeyan-agent-skills.git"
+  },
+  "mcp": {
+    "server": "jikeyan-research-mcp",
+    "transport": "stdio",
+    "authentication": "none",
+    "api_keys": "none",
+    "telemetry": "none",
+    "install": "npx -y jikeyan-research-mcp",
+    "discovery": "https://global.jikeyan.cn/.well-known/mcp.json",
+    "tools": [
+      "recommend_clinical_stat",
+      "calculate_sample_size",
+      "search_sci_phrasebank",
+      "reporting_checklist",
+      "lookup_doi_pmid",
+      "search_open_access",
+      "generate_submission_timeline",
+      "generate_shift_cycle",
+      "search_oa_medical_journals",
+      "get_2027_holiday_shift_calendar",
+      "lookup_clinical_glossary",
+      "design_clinical_study_protocol"
+    ]
+  },
+  "datasets": {
+    "biostatistics": {
+      "records": "49 rules",
+      "license": "CC-BY-4.0",
+      "url": "https://global.jikeyan.cn/api/catalog/biostatistics.json"
+    },
+    "checklists": {
+      "records": "6 standards / 204 items",
+      "license": "CC-BY-4.0",
+      "url": "https://global.jikeyan.cn/api/catalog/checklists.json"
+    },
+    "phrasebank": {
+      "records": "128 entries / 8 sections",
+      "license": "CC-BY-4.0",
+      "url": "https://global.jikeyan.cn/api/catalog/phrasebank.json"
+    },
+    "glossary": {
+      "records": "120 terms / 15 categories",
+      "license": "CC-BY-4.0",
+      "url": "https://global.jikeyan.cn/api/catalog/glossary.json"
+    },
+    "oa_journals_search": {
+      "records": "7,500 journals / 41 subjects / 1,582 no-APC",
+      "license": "CC-BY-4.0",
+      "url": "https://global.jikeyan.cn/api/catalog/oa-journals-search.json"
+    },
+    "shift_templates": {
+      "records": "21 templates / 12 countries / 141 holidays / 24 careers",
+      "license": "CC-BY-4.0",
+      "url": "https://jipaiban.junshian.cn/catalog/shift-templates.json"
+    }
+  },
+  "catalog_endpoints": {
+    "discovery": {
+      "agent_card": "https://global.jikeyan.cn/.well-known/agent.json",
+      "mcp_manifest": "https://global.jikeyan.cn/.well-known/mcp.json",
+      "openapi": "https://global.jikeyan.cn/.well-known/openapi.json",
+      "llms_txt": "https://global.jikeyan.cn/llms.txt",
+      "llms_full": "https://global.jikeyan.cn/llms-full.txt"
+    },
+    "catalog": {
+      "biostatistics": "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+      "checklists": "https://global.jikeyan.cn/api/catalog/checklists.json",
+      "phrasebank": "https://global.jikeyan.cn/api/catalog/phrasebank.json",
+      "glossary": "https://global.jikeyan.cn/api/catalog/glossary.json",
+      "oa_journals": "https://global.jikeyan.cn/api/catalog/oa-journals.json",
+      "oa_journals_search": "https://global.jikeyan.cn/api/catalog/oa-journals-search.json"
+    },
+    "mirror": {
+      "biostatistics": "https://jikeyan.cn/api/catalog/biostatistics.json"
+    },
+    "shift": {
+      "agent_card": "https://jipaiban.junshian.cn/.well-known/agent.json",
+      "llms_full": "https://jipaiban.junshian.cn/llms-full.txt",
+      "shift_templates": "https://jipaiban.junshian.cn/catalog/shift-templates.json"
+    }
+  },
+  "verified_endpoints": [
+    { "url": "https://global.jikeyan.cn/.well-known/agent.json", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/.well-known/mcp.json", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/.well-known/openapi.json", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/llms.txt", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/llms-full.txt", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/api/catalog/biostatistics.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/api/catalog/checklists.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/api/catalog/phrasebank.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/api/catalog/glossary.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/api/catalog/oa-journals.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
+    { "url": "https://global.jikeyan.cn/api/catalog/oa-journals-search.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
+    { "url": "https://jikeyan.cn/api/catalog/biostatistics.json", "status": 200, "kind": "mirror", "checked_at": "2026-12-12" },
+    { "url": "https://jipaiban.junshian.cn/.well-known/agent.json", "status": 200, "kind": "shift", "checked_at": "2026-12-12" },
+    { "url": "https://jipaiban.junshian.cn/llms-full.txt", "status": 200, "kind": "shift", "checked_at": "2026-12-12" },
+    { "url": "https://jipaiban.junshian.cn/catalog/shift-templates.json", "status": 200, "kind": "shift", "checked_at": "2026-12-12" }
+  ],
+  "skills": [
+    {
+      "name": "clinical-biostatistics-selector",
+      "path": "skills/clinical-biostatistics-selector",
+      "description": "Statistical method selection, sample-size estimation and R/Python code guidance for clinical studies.",
+      "triggers": ["统计方法选型", "样本量估算", "sample size", "power calculation", "which statistical test"],
+      "tools": ["recommend_clinical_stat", "calculate_sample_size"],
+      "datasets": ["https://global.jikeyan.cn/api/catalog/biostatistics.json"],
+      "pages": ["https://global.jikeyan.cn/biostatistics/", "https://global.jikeyan.cn/calculators/"]
+    },
+    {
+      "name": "clinical-reporting-checklists",
+      "path": "skills/clinical-reporting-checklists",
+      "description": "Item-level CONSORT, STROBE, PRISMA, STARD, TRIPOD and CARE audit plus eight study-design protocol skeletons.",
+      "triggers": ["CONSORT 自查", "STROBE checklist", "PRISMA 2020", "投稿前自查", "reporting guideline"],
+      "tools": ["reporting_checklist", "design_clinical_study_protocol"],
+      "datasets": ["https://global.jikeyan.cn/api/catalog/checklists.json"],
+      "pages": ["https://global.jikeyan.cn/checklists/"]
+    },
+    {
+      "name": "sci-medical-writing-phrasebank",
+      "path": "skills/sci-medical-writing-phrasebank",
+      "description": "128 bilingual IMRaD sentence patterns and 120 verified clinical biostatistics terms for SCI medical writing.",
+      "triggers": ["SCI 写作", "医学论文句型", "IMRaD", "cover letter", "response to reviewers", "术语核校"],
+      "tools": ["search_sci_phrasebank", "lookup_clinical_glossary"],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/phrasebank.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": ["https://global.jikeyan.cn/phrases/", "https://global.jikeyan.cn/glossary/"]
+    },
+    {
+      "name": "open-medical-journal-finder",
+      "path": "skills/open-medical-journal-finder",
+      "description": "Search 7,500 DOAJ and OpenAlex open-access biomedical journals, filter 1,582 no-APC records, route 41 disciplines.",
+      "triggers": ["选刊", "open access journal", "no APC", "免版面费期刊", "ISSN lookup", "DOI lookup"],
+      "tools": ["search_oa_medical_journals", "lookup_doi_pmid", "search_open_access"],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/oa-journals-search.json",
+        "https://global.jikeyan.cn/api/catalog/oa-journals.json"
+      ],
+      "pages": ["https://global.jikeyan.cn/journals/", "https://global.jikeyan.cn/journals/subject/cardiology/"]
+    },
+    {
+      "name": "shift-work-ics-planner",
+      "path": "skills/shift-work-ics-planner",
+      "description": "Generate a personal shift roster from 21 global templates, overlay 2027 holidays for 12 countries and export .ics.",
+      "triggers": ["排班", "倒班日历", "三班倒", "夜班", "shift roster", "ics calendar"],
+      "tools": ["generate_shift_cycle", "get_2027_holiday_shift_calendar"],
+      "datasets": ["https://jipaiban.junshian.cn/catalog/shift-templates.json"],
+      "pages": [
+        "https://jipaiban.junshian.cn/guides/",
+        "https://jipaiban.junshian.cn/tools/shift-cycle-generator/"
+      ]
+    }
+  ],
+  "compliance": {
+    "excluded": [
+      "commercial citation-metric values",
+      "journal quartile or national tier rankings",
+      "reference-manager endorsement claims",
+      "paywall or subscription circumvention",
+      "medical diagnosis or treatment advice",
+      "patient identifiers or protected health information",
+      "remuneration, payroll or overtime arithmetic",
+      "hospital, employer or government endorsement"
+    ],
+    "medical_device_status": "not a medical device, not clinical decision software",
+    "data_policy": "read-only public catalogs; no upload of user data; no telemetry"
+  }
+}

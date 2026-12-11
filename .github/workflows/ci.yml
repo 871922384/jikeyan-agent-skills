@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Validate JSON manifests
+        run: |
+          python -m json.tool skills-manifest.json > /dev/null
+          python -m json.tool .claude-plugin/plugin.json > /dev/null
+          python -m json.tool .claude-plugin/marketplace.json > /dev/null
+          echo "all manifests are valid JSON"
+
+      - name: Compile helper scripts
+        run: python -m compileall -q scripts tests
+
+      - name: Run unit tests (offline)
+        run: python -m unittest discover -s tests -v
+
+      - name: Compliance red-line scan
+        run: python scripts/compliance_scan.py

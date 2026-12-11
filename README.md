@@ -1,0 +1,234 @@
+# jikeyan-agent-skills
+
+**5 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenClaw, Antigravity and friends.
+
+```bash
+npx skills add 871922384/jikeyan-agent-skills
+```
+
+[简体中文](#中文说明) · [English](#english)
+
+| | |
+|---|---|
+| **Skills** | 5 |
+| **Data records** | 49 statistical rules · 204 checklist items · 128 sentence patterns · 120 glossary terms · 7,500 journals · 21 shift templates · 141 holidays |
+| **Authentication** | none — no key, no account, no telemetry |
+| **Transport** | MCP over stdio, or a plain `GET` to static JSON |
+| **Licence** | MIT (code) · CC-BY-4.0 (datasets) |
+
+---
+
+## 中文说明
+
+### 这是什么
+
+一套面向临床科研与排班场景的开源 Agent Skills。每个技能都是一个标准目录，内含 `SKILL.md`（YAML frontmatter + 触发条件 + 工作流 + 引用规范 + 合规边界），Agent 读到就会用。
+
+底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，12 个只读工具，零鉴权）和**零鉴权公开 JSON 目录**（一次 `GET` 即可，无需注册）。
+
+### 安装
+
+```bash
+# 通用：任何支持 Agent Skills 规范的运行环境
+npx skills add 871922384/jikeyan-agent-skills
+```
+
+**Claude Code**（原生插件市场）
+
+```text
+/plugin marketplace add 871922384/jikeyan-agent-skills
+/plugin install jikeyan-agent-skills@jikeyan-agent-skills
+```
+
+**Cursor / Codex / OpenClaw / Antigravity**
+
+```bash
+git clone https://github.com/871922384/jikeyan-agent-skills.git
+cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
+```
+
+各版本目录名略有差异（常见为 `~/.cursor/skills`、`~/.codex/skills`、`~/.openclaw/skills`，或工作区内的 `.agent/skills`）。以你的 agent 文档给出的路径为准；也可以直接把 `skills/` 软链进去。
+
+### 5 个技能
+
+| 技能 | 解决什么 | 主要工具 |
+|---|---|---|
+| [`clinical-biostatistics-selector`](skills/clinical-biostatistics-selector/SKILL.md) | 结局类型 → 检验方法、效应量、假设、R/Python 代码；样本量与脱落膨胀 | `recommend_clinical_stat` · `calculate_sample_size` |
+| [`clinical-reporting-checklists`](skills/clinical-reporting-checklists/SKILL.md) | CONSORT/STROBE/PRISMA/STARD/TRIPOD/CARE 共 204 条逐条自查；8 类研究方案骨架 | `reporting_checklist` · `design_clinical_study_protocol` |
+| [`sci-medical-writing-phrasebank`](skills/sci-medical-writing-phrasebank/SKILL.md) | 128 条中英双语 IMRaD 句型 + 120 条统计术语核校（定义/公式/审稿坑） | `search_sci_phrasebank` · `lookup_clinical_glossary` |
+| [`open-medical-journal-finder`](skills/open-medical-journal-finder/SKILL.md) | 7,500 本 DOAJ+OpenAlex OA 期刊检索、1,582 本免 APC 筛选、41 学科路由 | `search_oa_medical_journals` · `lookup_doi_pmid` · `search_open_access` |
+| [`shift-work-ics-planner`](skills/shift-work-ics-planner/SKILL.md) | 21 套班制 × 12 国 2027 节假日 → `.ics`；24 类倒班职业指南 | `generate_shift_cycle` · `get_2027_holiday_shift_calendar` |
+
+### 接入 MCP（可选但推荐）
+
+技能会优先调用 MCP 工具；没有 MCP 时自动回退到公开 JSON。
+
+```json
+{
+  "mcpServers": {
+    "jikeyan-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "jikeyan-research-mcp"]
+    }
+  }
+}
+```
+
+不需要任何 `env`、token 或 cookie。服务只读，不发遥测。
+
+### 没有 MCP 也能用
+
+```bash
+python3 scripts/query_public_catalog.py check          # 14 个端点逐个实测 HTTP 状态
+python3 scripts/query_public_catalog.py stat --outcome binary --groups 2 --design independent
+python3 scripts/query_public_catalog.py checklist --standard CONSORT --section Methods
+python3 scripts/query_public_catalog.py journals --subject cardiology --no-apc
+python3 scripts/query_public_catalog.py glossary --query "hazard ratio"
+python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts --start 2027-01-05 --days 14
+```
+
+脚本只用 Python 标准库，读的是同一批静态 JSON，可当连通性和字段结构的自检工具。
+
+### 数据来源
+
+| 数据 | URL |
+|---|---|
+| 生统决策树 · 49 条 | <https://global.jikeyan.cn/api/catalog/biostatistics.json> |
+| 报告规范 · 204 条 | <https://global.jikeyan.cn/api/catalog/checklists.json> |
+| 句型库 · 128 条 | <https://global.jikeyan.cn/api/catalog/phrasebank.json> |
+| 术语表 · 120 条 | <https://global.jikeyan.cn/api/catalog/glossary.json> |
+| OA 期刊检索 · 7,500 本 | <https://global.jikeyan.cn/api/catalog/oa-journals-search.json> |
+| 班次模板 · 21 套 | <https://jipaiban.junshian.cn/catalog/shift-templates.json> |
+| MCP 发现清单 | <https://global.jikeyan.cn/.well-known/mcp.json> |
+| 全量目录说明 | <https://global.jikeyan.cn/llms-full.txt> |
+
+### 边界（请先读）
+
+- 面向科研与个人排班，**不是医疗器械，也不是临床决策软件**。
+- **不提供**商业影响因子数值、期刊分区或分区排名、任何机构的官方背书。
+- **不提供**付费内容绕过；期刊技能只索引开放获取记录与 CC 许可链接。
+- **不提供**医疗诊断、治疗或用药建议。
+- **不接触**患者数据与可识别健康信息；模板一律用 `[占位符]`。
+- **不做**工资、加班费、夜班津贴核算；班次名义工时只是排班模式的描述。
+- 报告规范条目为机器友好改写，权威表述以 EQUATOR Network 原页为准。
+
+### 生态
+
+| 仓库 | 作用 |
+|---|---|
+| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 12 个只读工具，`npx -y jikeyan-research-mcp` |
+| [`open-biomedical-oa-journals`](https://github.com/871922384/open-biomedical-oa-journals) | 7,500 本 OA 期刊数据集 |
+| [`global-shift-calendars-2027-ics`](https://github.com/871922384/global-shift-calendars-2027-ics) | 12 国 2027 排班 `.ics` |
+| [`clinical-biostatistics-and-reporting-checklists`](https://github.com/871922384/clinical-biostatistics-and-reporting-checklists) | 生统规则与报告规范数据集 |
+
+---
+
+## English
+
+### What this is
+
+Five standard Agent Skill directories. Each one ships a `SKILL.md` with YAML frontmatter, explicit trigger conditions, an MCP-first workflow with a zero-auth JSON fallback, a citation contract, and compliance boundaries.
+
+Under the hood: **`jikeyan-research-mcp`** (12 read-only tools over stdio) and **static public JSON catalogs** (one `GET`, no signup).
+
+### Install
+
+```bash
+npx skills add 871922384/jikeyan-agent-skills
+```
+
+**Claude Code** (native plugin marketplace)
+
+```text
+/plugin marketplace add 871922384/jikeyan-agent-skills
+/plugin install jikeyan-agent-skills@jikeyan-agent-skills
+```
+
+**Cursor / Codex / OpenClaw / Antigravity**
+
+```bash
+git clone https://github.com/871922384/jikeyan-agent-skills.git
+cp -R jikeyan-agent-skills/skills/* <your agent skills directory>/
+```
+
+Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.openclaw/skills`, or a workspace `.agent/skills`). Use whatever your agent documents, or symlink `skills/` in.
+
+### The five skills
+
+| Skill | What it does | Primary tools |
+|---|---|---|
+| `clinical-biostatistics-selector` | Outcome type → test, effect size, assumptions, R + Python code; sample size with dropout inflation | `recommend_clinical_stat` · `calculate_sample_size` |
+| `clinical-reporting-checklists` | 204 item-level checks across CONSORT, STROBE, PRISMA, STARD, TRIPOD, CARE; 8 protocol skeletons | `reporting_checklist` · `design_clinical_study_protocol` |
+| `sci-medical-writing-phrasebank` | 128 bilingual IMRaD patterns and 120 biostatistics terms with definitions, formulas and reviewer pitfalls | `search_sci_phrasebank` · `lookup_clinical_glossary` |
+| `open-medical-journal-finder` | 7,500 DOAJ + OpenAlex OA journals, 1,582 no-APC records, 41 discipline routes | `search_oa_medical_journals` · `lookup_doi_pmid` · `search_open_access` |
+| `shift-work-ics-planner` | 21 shift cycles × 2027 holidays in 12 countries → `.ics`; 24 role guides | `generate_shift_cycle` · `get_2027_holiday_shift_calendar` |
+
+### Capability matrix
+
+| | Biostat | Checklists | Writing | Journals | Shifts |
+|---|---|---|---|---|---|
+| Needs network | optional | optional | optional | optional | optional |
+| Needs API key | no | no | no | no | no |
+| Deterministic dataset | yes | yes | yes | yes | yes |
+| Produces files | code blocks | checklists | sentence drafts | shortlist tables | `.ics` |
+| Handles user data | no | no | no | no | no |
+
+### MCP configuration
+
+```json
+{
+  "mcpServers": {
+    "jikeyan-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "jikeyan-research-mcp"]
+    }
+  }
+}
+```
+
+No environment variables, tokens or cookies. Read-only, no telemetry.
+
+### Without MCP
+
+```bash
+python3 scripts/query_public_catalog.py check
+python3 scripts/query_public_catalog.py stat --outcome binary --groups 2 --design independent
+python3 scripts/query_public_catalog.py journals --subject cardiology --no-apc
+python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts --start 2027-01-05 --days 14
+```
+
+Standard library only. Same static JSON, useful as a connectivity and schema probe.
+
+### Discoverability keywords
+
+`agent skills` · `clinical biostatistics` · `sample size` · `CONSORT` · `STROBE` · `PRISMA` · `STARD` · `TRIPOD` · `CARE` · `SCI writing` · `IMRaD` · `open access journals` · `no APC` · `shift roster` · `ics calendar`
+临床统计 · 样本量 · 报告规范 · 医学论文写作 · 开放获取期刊 · 倒班日历
+臨床統計 · サンプルサイズ · 医学論文 · オープンアクセス · シフト表
+bioestadística clínica · tamaño de muestra · revistas de acceso abierto · planificación de turnos
+klinische Biostatistik · Stichprobengröße · Open-Access-Zeitschriften · Schichtplan
+임상통계 · 표본크기 · 오픈액세스 저널 · 교대근무 달력
+biostatistique clinique · taille d'échantillon · revues en libre accès · planning de gardes
+bioestatística clínica · tamanho da amostra · periódicos de acesso aberto · escala de turnos
+
+### Boundaries
+
+- Research and personal scheduling support. **Not a medical device, not clinical decision software.**
+- **No** commercial citation-metric values, **no** journal quartile or tier rankings, **no** institutional endorsement claims.
+- **No** circumvention of paid access; only open-access records and CC-licensed links.
+- **No** diagnosis, treatment or prescribing advice.
+- **No** patient data or identifiable health information; templates use `[placeholders]`.
+- **No** salary, overtime or allowance arithmetic; nominal hours describe a pattern only.
+- Reporting items are machine-friendly paraphrases; the EQUATOR Network page remains authoritative.
+
+### Development
+
+```bash
+python3 -m unittest discover -s tests -v      # frontmatter, manifests, URLs, compliance
+python3 scripts/compliance_scan.py            # red-line scan, exit 0 required
+```
+
+The test suite is offline by default. Set `JK_LIVE=1` to additionally re-check every endpoint over the network.
+
+### Licence
+
+MIT for code and documentation. Datasets are CC-BY-4.0 — keep the attribution line when redistributing. See [LICENSE](LICENSE).

@@ -1,0 +1,40 @@
+{
+  "name": "jikeyan-agent-skills",
+  "owner": {
+    "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
+    "url": "https://global.jikeyan.cn"
+  },
+  "metadata": {
+    "description": "Clinical research and shift-scheduling skills backed by zero-authentication public JSON catalogs and the jikeyan-research-mcp server.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "jikeyan-agent-skills",
+      "source": "./",
+      "description": "5 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals and 2027 shift .ics calendars.",
+      "version": "1.0.0",
+      "author": {
+        "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
+        "url": "https://global.jikeyan.cn"
+      },
+      "homepage": "https://global.jikeyan.cn/en/",
+      "license": "MIT",
+      "keywords": [
+        "agent-skills",
+        "clinical-research",
+        "biostatistics",
+        "mcp",
+        "open-access",
+        "shift-work"
+      ],
+      "skills": [
+        "./skills/clinical-biostatistics-selector",
+        "./skills/clinical-reporting-checklists",
+        "./skills/sci-medical-writing-phrasebank",
+        "./skills/open-medical-journal-finder",
+        "./skills/shift-work-ics-planner"
+      ]
+    }
+  ]
+}

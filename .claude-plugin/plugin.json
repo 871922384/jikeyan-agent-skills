@@ -1,0 +1,31 @@
+{
+  "name": "jikeyan-agent-skills",
+  "version": "1.0.0",
+  "description": "Five open-source Agent Skills for clinical biostatistics, CONSORT/STROBE/PRISMA reporting checklists, bilingual SCI medical writing, 7,500 open-access medical journals, and 2027 shift-work .ics calendars.",
+  "author": {
+    "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
+    "url": "https://global.jikeyan.cn"
+  },
+  "homepage": "https://global.jikeyan.cn/en/",
+  "repository": "https://github.com/871922384/jikeyan-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "clinical-research",
+    "biostatistics",
+    "reporting-guidelines",
+    "consort",
+    "strobe",
+    "prisma",
+    "scientific-writing",
+    "open-access",
+    "shift-work"
+  ],
+  "skills": [
+    "./skills/clinical-biostatistics-selector",
+    "./skills/clinical-reporting-checklists",
+    "./skills/sci-medical-writing-phrasebank",
+    "./skills/open-medical-journal-finder",
+    "./skills/shift-work-ics-planner"
+  ]
+}
