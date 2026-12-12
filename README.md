@@ -1,6 +1,6 @@
 # jikeyan-agent-skills
 
-**12 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenClaw, Antigravity and friends. The v1.3.0 set adds Table 2 regression, reproducible RCT randomization with SHA-256 audit digests, and agreement / reliability analysis on top of Table 1, propensity-score balance, meta-analysis, diagnostic accuracy with decision curves, and survival analysis.
+**15 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenClaw, Antigravity and friends. The v1.4.0 set adds GRADE summary-of-findings, Rubin / Barnard-Rubin multiple-imputation pooling with tipping points, and seven-method p-value adjustment with group-sequential alpha spending on top of Table 1, Table 2, propensity-score balance, meta-analysis, diagnostic accuracy with decision curves, survival analysis, agreement / reliability and reproducible randomization.
 
 ```bash
 npx skills add 871922384/jikeyan-agent-skills
@@ -10,8 +10,9 @@ npx skills add 871922384/jikeyan-agent-skills
 
 | | |
 |---|---|
-| **Skills** | 12 |
+| **Skills** | 15 |
 | **Data records** | 49 statistical rules · 204 checklist items · 128 sentence patterns · 120 glossary terms · 7,500 journals · 21 shift templates · 141 holidays |
+| **MCP tools** | 23 read-only tools, zero authentication |
 | **Authentication** | none — no key, no account, no telemetry |
 | **Transport** | MCP over stdio, or a plain `GET` to static JSON |
 | **Licence** | MIT (code) · CC-BY-4.0 (datasets) |
@@ -24,7 +25,7 @@ npx skills add 871922384/jikeyan-agent-skills
 
 一套面向临床科研与排班场景的开源 Agent Skills。每个技能都是一个标准目录，内含 `SKILL.md`（YAML frontmatter + 触发条件 + 工作流 + 引用规范 + 合规边界），Agent 读到就会用。
 
-底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，17 个只读工具，零鉴权，v1.4.0）和**零鉴权公开 JSON 目录**（一次 `GET` 即可，无需注册）。新增的五个统计技能另有零依赖 Python CLI 兜底。
+底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，23 个只读工具，零鉴权，v1.6.0）和**零鉴权公开 JSON 目录**（一次 `GET` 即可，无需注册）。新增的八个统计技能另有零依赖 Python CLI 兜底。
 
 ### 安装
 
@@ -49,7 +50,7 @@ cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
 
 各版本目录名略有差异（常见为 `~/.cursor/skills`、`~/.codex/skills`、`~/.openclaw/skills`，或工作区内的 `.agent/skills`）。以你的 agent 文档给出的路径为准；也可以直接把 `skills/` 软链进去。
 
-### 12 个技能
+### 15 个技能
 
 | 技能 | 解决什么 | 主要工具 |
 |---|---|---|
@@ -65,6 +66,9 @@ cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
 | [`propensity-score-matching-iptw`](skills/propensity-score-matching-iptw/SKILL.md) | PSM/IPTW 协变量平衡：处理组/对照组均值与 SD、SMD、方差比、|SMD| 阈值判定、Kish ESS、加权前后对比 | `evaluate_covariate_balance_psm` · `propensity-score-matching-cli` |
 | [`clinical-regression-table2`](skills/clinical-regression-table2/SKILL.md) | Table 2 多因素回归：OLS（β、SE、95% CI、t、p、R²、Adj-R²、F、VIF）、Logistic（OR、Wald z/p、AIC、LRT、Nagelkerke R²、AUC）、Zou 2004 改良 Poisson + HC1 稳健 RR；Markdown / LaTeX booktabs | `run_clinical_regression` · `clinical-regression-models-cli` |
 | [`clinical-agreement-and-randomization`](skills/clinical-agreement-and-randomization/SKILL.md) | 可复现 RCT 随机化（简单/区组/分层区组、SHA-256 审计摘要、CONSORT 草稿）+ 一致性与信度（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α + Feldt CI） | `generate_rct_randomization` · `evaluate_agreement_reliability` · `clinical-trial-randomization-cli` · `clinical-agreement-reliability-cli` |
+| [`clinical-grade-sof`](skills/clinical-grade-sof/SKILL.md) | GRADE 证据分级与 SoF：OR/RR/HR → 每千人假定/对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX 证据概要表 | `grade_evidence_sof` · `clinical-evidence-grading-grade-cli` |
+| [`missing-data-rubins-rules`](skills/missing-data-rubins-rules/SKILL.md) | 多重插补 Rubin 合并：Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、t 区间与 p 值、二元 tipping-point 5×5 敏感性网格 | `pool_multiple_imputation_rubin` · `missing-data-rubins-rules-cli` |
+| [`multiple-testing-and-group-sequential`](skills/multiple-testing-and-group-sequential/SKILL.md) | 多重检验与成组序贯：7 法 p 值校正（与 R `stats::p.adjust()` 逐位对齐）、O'Brien-Fleming/Pocock/HSD α 消耗、累计 α 与名义边界 | `adjust_multiple_testing_fdr` · `clinical-multiple-testing-fdr-cli` |
 
 ### 接入 MCP（可选但推荐）
 
@@ -123,7 +127,7 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 
 | 仓库 | 作用 |
 |---|---|
-| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 20 个只读工具 + 8 数据集，`v1.5.0` |
+| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 23 个只读工具 + 8 数据集，`v1.6.0` |
 | [`open-biomedical-oa-journals`](https://github.com/871922384/open-biomedical-oa-journals) | 7,500 本 OA 期刊数据集 |
 | [`global-shift-calendars-2027-ics`](https://github.com/871922384/global-shift-calendars-2027-ics) | 12 国 2027 排班 `.ics` |
 | [`clinical-biostatistics-and-reporting-checklists`](https://github.com/871922384/clinical-biostatistics-and-reporting-checklists) | 生统规则与报告规范数据集 |
@@ -138,7 +142,10 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 | [`clinical-regression-models-cli`](https://github.com/871922384/clinical-regression-models-cli) | `regression-calc`：Table 2 回归、VIF、稳健 RR、Markdown/LaTeX/HTML/SVG |
 | [`clinical-trial-randomization-cli`](https://github.com/871922384/clinical-trial-randomization-cli) | `randomize-calc`：简单/区组/分层随机化、SHA-256 审计、平衡图 |
 | [`clinical-agreement-reliability-cli`](https://github.com/871922384/clinical-agreement-reliability-cli) | `agreement-calc`：κ、Gwet AC1、6 型 ICC、Bland-Altman、Cronbach α |
-| [`jikeyan-agent-skills`](https://github.com/871922384/jikeyan-agent-skills) | 本仓库：12 个跨平台 Agent Skills |
+| [`clinical-evidence-grading-grade-cli`](https://github.com/871922384/clinical-evidence-grading-grade-cli) | `grade-calc`：GRADE 证据分级、SoF、Altman NNT 区间 |
+| [`missing-data-rubins-rules-cli`](https://github.com/871922384/missing-data-rubins-rules-cli) | `rubin-calc`：Rubin/Barnard-Rubin 合并、FMI、tipping point |
+| [`clinical-multiple-testing-fdr-cli`](https://github.com/871922384/clinical-multiple-testing-fdr-cli) | `mt-calc`：7 法 p 值校正、成组序贯 α 消耗与边界 |
+| [`jikeyan-agent-skills`](https://github.com/871922384/jikeyan-agent-skills) | 本仓库：15 个跨平台 Agent Skills |
 | [`awesome-free-clinical-research-tools`](https://github.com/871922384/awesome-free-clinical-research-tools) | 临床科研免费工具注解目录 |
 | [`awesome-shift-work-schedules-and-ics-templates`](https://github.com/871922384/awesome-shift-work-schedules-and-ics-templates) | 倒班与 `.ics` 模板注解目录 |
 | [`clinical-research-and-shift-templates`](https://github.com/871922384/clinical-research-and-shift-templates) | 科研与倒班可下载模板汇总 |
@@ -150,9 +157,9 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 
 ### What this is
 
-Ten standard Agent Skill directories. Each one ships a `SKILL.md` with YAML frontmatter, explicit trigger conditions, an MCP-first workflow with a zero-auth JSON fallback, a citation contract, and compliance boundaries.
+Fifteen standard Agent Skill directories. Each one ships a `SKILL.md` with YAML frontmatter, explicit trigger conditions, an MCP-first workflow with a zero-auth JSON fallback, a citation contract, and compliance boundaries.
 
-Under the hood: **`jikeyan-research-mcp`** (17 read-only tools over stdio, v1.4.0) and **static public JSON catalogs** (one `GET`, no signup). The five new statistics skills also ship zero-dependency Python CLIs as a fallback.
+Under the hood: **`jikeyan-research-mcp`** (23 read-only tools over stdio, v1.6.0) and **static public JSON catalogs** (one `GET`, no signup). The eight statistics skills also ship zero-dependency Python CLIs as a fallback.
 
 ### Install
 
@@ -176,7 +183,7 @@ cp -R jikeyan-agent-skills/skills/* <your agent skills directory>/
 
 Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.openclaw/skills`, or a workspace `.agent/skills`). Use whatever your agent documents, or symlink `skills/` in.
 
-### The twelve skills
+### The fifteen skills
 
 | Skill | What it does | Primary tools |
 |---|---|---|
@@ -192,6 +199,9 @@ Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.op
 | `propensity-score-matching-iptw` | PSM / IPTW covariate balance: means and SDs, SMD, variance ratio, |SMD| verdict, Kish ESS, weighted before/after | `evaluate_covariate_balance_psm` · `propensity-score-matching-cli` |
 | `clinical-regression-table2` | Table 2 regression: OLS with VIF and R², logistic OR with AIC/LRT/Nagelkerke/AUC, Zou modified Poisson with HC1 robust RR, Markdown + LaTeX booktabs | `run_clinical_regression` · `clinical-regression-models-cli` |
 | `clinical-agreement-and-randomization` | Reproducible RCT randomization (simple/block/stratified) with SHA-256 audit digest and CONSORT draft; kappa + Gwet AC1, six ICC forms, Bland-Altman + Lin CCC, Cronbach α | `generate_rct_randomization` · `evaluate_agreement_reliability` · `clinical-trial-randomization-cli` · `clinical-agreement-reliability-cli` |
+| `clinical-grade-sof` | GRADE certainty and SoF: OR/RR/HR to assumed and corresponding risk, ARD, Altman NNT intervals, five downgrade and three upgrade domains, Markdown + LaTeX | `grade_evidence_sof` · `clinical-evidence-grading-grade-cli` |
+| `missing-data-rubins-rules` | Rubin and Barnard-Rubin pooling: RIV, λ, FMI, adjusted df, t-based CI and p-value; binary tipping-point 5×5 grid | `pool_multiple_imputation_rubin` · `missing-data-rubins-rules-cli` |
+| `multiple-testing-and-group-sequential` | Seven-method p-value adjustment with R `p.adjust` parity; O'Brien-Fleming, Pocock and HSD alpha spending with exact boundaries | `adjust_multiple_testing_fdr` · `clinical-multiple-testing-fdr-cli` |
 
 ### Capability matrix
 
@@ -231,7 +241,7 @@ Standard library only. Same static JSON, useful as a connectivity and schema pro
 
 ### Discoverability keywords
 
-`agent skills` · `clinical biostatistics` · `sample size` · `CONSORT` · `STROBE` · `PRISMA` · `STARD` · `TRIPOD` · `CARE` · `SCI writing` · `IMRaD` · `open access journals` · `no APC` · `shift roster` · `ics calendar` · `meta-analysis` · `forest plot` · `diagnostic accuracy` · `DeLong` · `decision curve` · `survival analysis` · `Kaplan-Meier` · `Cox regression` · `RMST` · `Table 1` · `baseline characteristics` · `propensity score` · `IPTW` · `covariate balance` · `SMD` · `Kish ESS` · `Table 2` · `logistic regression` · `modified Poisson` · `risk ratio` · `VIF` · `randomization` · `RCT` · `block randomization` · `stratified randomization` · `SHA-256` · `kappa` · `Gwet AC1` · `ICC` · `Bland-Altman` · `Lin CCC` · `Cronbach alpha`
+`agent skills` · `clinical biostatistics` · `sample size` · `CONSORT` · `STROBE` · `PRISMA` · `STARD` · `TRIPOD` · `CARE` · `SCI writing` · `IMRaD` · `open access journals` · `no APC` · `shift roster` · `ics calendar` · `meta-analysis` · `forest plot` · `diagnostic accuracy` · `DeLong` · `decision curve` · `survival analysis` · `Kaplan-Meier` · `Cox regression` · `RMST` · `Table 1` · `baseline characteristics` · `propensity score` · `IPTW` · `covariate balance` · `SMD` · `Kish ESS` · `Table 2` · `logistic regression` · `modified Poisson` · `risk ratio` · `VIF` · `randomization` · `RCT` · `block randomization` · `stratified randomization` · `SHA-256` · `kappa` · `Gwet AC1` · `ICC` · `Bland-Altman` · `Lin CCC` · `Cronbach alpha` · `GRADE` · `summary of findings` · `certainty of evidence` · `NNT` · `absolute risk difference` · `multiple imputation` · `Rubin rules` · `Barnard-Rubin` · `FMI` · `tipping point` · `multiple testing` · `FDR` · `Bonferroni` · `Holm` · `Hochberg` · `Hommel` · `Sidak` · `Benjamini-Hochberg` · `group sequential` · `alpha spending` · `O'Brien-Fleming` · `Pocock`
 临床统计 · 样本量 · 报告规范 · 医学论文写作 · 开放获取期刊 · 倒班日历
 臨床統計 · サンプルサイズ · 医学論文 · オープンアクセス · シフト表
 bioestadística clínica · tamaño de muestra · revistas de acceso abierto · planificación de turnos

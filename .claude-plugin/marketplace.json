@@ -5,15 +5,15 @@
     "url": "https://global.jikeyan.cn"
   },
   "metadata": {
-    "description": "Clinical research and shift-scheduling skills backed by zero-authentication public JSON catalogs and the jikeyan-research-mcp server (20 tools).",
-    "version": "1.3.0"
+    "description": "Clinical research and shift-scheduling skills backed by zero-authentication public JSON catalogs and the jikeyan-research-mcp server (23 tools).",
+    "version": "1.4.0"
   },
   "plugins": [
     {
       "name": "jikeyan-agent-skills",
       "source": "./",
-      "description": "12 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 and Table 2 generation, propensity-score / IPTW covariate balance, reproducible RCT randomization with SHA-256 audit digests, and agreement / reliability analysis (kappa, Gwet AC1, six ICC forms, Bland-Altman, Cronbach alpha).",
-      "version": "1.3.0",
+      "description": "15 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 and Table 2 generation, propensity-score / IPTW covariate balance, reproducible RCT randomization with SHA-256 audit digests, agreement / reliability analysis (kappa, Gwet AC1, six ICC forms, Bland-Altman, Cronbach alpha), GRADE summary-of-findings with Altman NNT intervals, Rubin / Barnard-Rubin multiple-imputation pooling with tipping points, and seven-method p-value adjustment with group-sequential alpha spending.",
+      "version": "1.4.0",
       "author": {
         "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
         "url": "https://global.jikeyan.cn"
@@ -41,7 +41,12 @@
         "kappa",
         "icc",
         "bland-altman",
-        "cronbach-alpha"
+        "cronbach-alpha",
+        "grade",
+        "summary-of-findings",
+        "multiple-imputation",
+        "multiple-testing",
+        "group-sequential"
       ],
       "skills": [
         "./skills/clinical-biostatistics-selector",
@@ -55,7 +60,10 @@
         "./skills/clinical-table1-generator",
         "./skills/propensity-score-matching-iptw",
         "./skills/clinical-regression-table2",
-        "./skills/clinical-agreement-and-randomization"
+        "./skills/clinical-agreement-and-randomization",
+        "./skills/clinical-grade-sof",
+        "./skills/missing-data-rubins-rules",
+        "./skills/multiple-testing-and-group-sequential"
       ]
     }
   ]

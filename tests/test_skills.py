@@ -46,6 +46,9 @@ SKILL_NAMES = [
     "propensity-score-matching-iptw",
     "clinical-regression-table2",
     "clinical-agreement-and-randomization",
+    "clinical-grade-sof",
+    "missing-data-rubins-rules",
+    "multiple-testing-and-group-sequential",
 ]
 
 # Endpoints the release gate verified as HTTP 200 before publishing.
@@ -87,6 +90,22 @@ RELEASE_VERIFIED = [
     "https://global.jikeyan.cn/en/stats/bland-altman-agreement/",
     "https://jikeyan.cn/stats/cronbachs-alpha-reliability/",
     "https://global.jikeyan.cn/en/stats/cronbachs-alpha-reliability/",
+    "https://jikeyan.cn/stats/grade-evidence-certainty/",
+    "https://global.jikeyan.cn/en/stats/grade-evidence-certainty/",
+    "https://jikeyan.cn/stats/nnt-arr-clinical-significance/",
+    "https://global.jikeyan.cn/en/stats/nnt-arr-clinical-significance/",
+    "https://jikeyan.cn/tools/nnt-arr-calculator/",
+    "https://global.jikeyan.cn/en/tools/nnt-arr-calculator/",
+    "https://jikeyan.cn/glossary/multiple-imputation/",
+    "https://global.jikeyan.cn/en/glossary/multiple-imputation/",
+    "https://jikeyan.cn/glossary/missing-at-random/",
+    "https://global.jikeyan.cn/en/glossary/missing-at-random/",
+    "https://jikeyan.cn/glossary/benjamini-hochberg-fdr/",
+    "https://global.jikeyan.cn/en/glossary/benjamini-hochberg-fdr/",
+    "https://jikeyan.cn/glossary/bonferroni-correction/",
+    "https://global.jikeyan.cn/en/glossary/bonferroni-correction/",
+    "https://jikeyan.cn/glossary/interim-analysis/",
+    "https://global.jikeyan.cn/en/glossary/interim-analysis/",
     "https://jipaiban.junshian.cn/.well-known/agent.json",
     "https://jipaiban.junshian.cn/llms-full.txt",
     "https://jipaiban.junshian.cn/catalog/shift-templates.json",
@@ -169,6 +188,9 @@ URL_ALLOWLIST = [
         r"|clinical-regression-models-cli"
         r"|clinical-trial-randomization-cli"
         r"|clinical-agreement-reliability-cli"
+        r"|clinical-evidence-grading-grade-cli"
+        r"|missing-data-rubins-rules-cli"
+        r"|clinical-multiple-testing-fdr-cli"
         r"|871922384"
         r")(?:\.git)?/?"
     ),
@@ -219,7 +241,7 @@ def strip_trailing(url: str) -> str:
 
 
 class TestSkillFiles(unittest.TestCase):
-    def test_all_twelve_skills_exist(self):
+    def test_all_fifteen_skills_exist(self):
         for name in SKILL_NAMES:
             with self.subTest(skill=name):
                 path = ROOT / "skills" / name / "SKILL.md"
@@ -299,6 +321,12 @@ class TestSkillFiles(unittest.TestCase):
                 "clinical-trial-randomization-cli",
                 "clinical-agreement-reliability-cli",
             ],
+            "clinical-grade-sof": ["grade_evidence_sof", "clinical-evidence-grading-grade-cli"],
+            "missing-data-rubins-rules": ["pool_multiple_imputation_rubin", "missing-data-rubins-rules-cli"],
+            "multiple-testing-and-group-sequential": [
+                "adjust_multiple_testing_fdr",
+                "clinical-multiple-testing-fdr-cli",
+            ],
         }
         for name, tools in expected.items():
             body = read(ROOT / "skills" / name / "SKILL.md")
@@ -318,8 +346,8 @@ class TestManifests(unittest.TestCase):
 
     def test_plugin_manifest(self):
         self.assertEqual(self.plugin["name"], "jikeyan-agent-skills")
-        self.assertEqual(self.plugin["version"], "1.3.0")
-        self.assertEqual(len(self.plugin["skills"]), 12)
+        self.assertEqual(self.plugin["version"], "1.4.0")
+        self.assertEqual(len(self.plugin["skills"]), 15)
         for rel in self.plugin["skills"]:
             path = (ROOT / rel).resolve()
             self.assertTrue(path.is_dir(), f"missing skill dir {rel}")
@@ -334,12 +362,12 @@ class TestManifests(unittest.TestCase):
         source = (ROOT / plugin["source"]).resolve()
         self.assertTrue(source.is_dir())
         self.assertTrue((source / ".claude-plugin" / "plugin.json").is_file())
-        self.assertEqual(len(plugin["skills"]), 12)
+        self.assertEqual(len(plugin["skills"]), 15)
         for rel in plugin["skills"]:
             self.assertTrue((ROOT / rel / "SKILL.md").is_file(), f"missing SKILL.md in {rel}")
 
-    def test_manifest_registers_twelve_skills(self):
-        self.assertEqual(len(self.manifest["skills"]), 12)
+    def test_manifest_registers_fifteen_skills(self):
+        self.assertEqual(len(self.manifest["skills"]), 15)
         names = [s["name"] for s in self.manifest["skills"]]
         self.assertEqual(names, SKILL_NAMES)
         for entry in self.manifest["skills"]:
@@ -372,7 +400,7 @@ class TestManifests(unittest.TestCase):
         self.assertEqual(mcp["api_keys"], "none")
         self.assertEqual(mcp["transport"], "stdio")
         self.assertIn("npx", mcp["install"])
-        self.assertEqual(len(mcp["tools"]), 20)
+        self.assertEqual(len(mcp["tools"]), 23)
 
     def test_compliance_block_lists_exclusions(self):
         excluded = self.manifest["compliance"]["excluded"]
@@ -436,6 +464,12 @@ class TestUrls(unittest.TestCase):
             "survival-analysis-km-logrank-cli",
             "clinical-table1-baseline-cli",
             "propensity-score-matching-cli",
+            "clinical-regression-models-cli",
+            "clinical-trial-randomization-cli",
+            "clinical-agreement-reliability-cli",
+            "clinical-evidence-grading-grade-cli",
+            "missing-data-rubins-rules-cli",
+            "clinical-multiple-testing-fdr-cli",
         ):
             self.assertIn(f"https://github.com/871922384/{repo}", readme)
         for skill in SKILL_NAMES:

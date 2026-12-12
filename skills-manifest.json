@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "name": "jikeyan-agent-skills",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "generated_at": "2026-12-12",
   "license": "MIT",
   "homepage": "https://global.jikeyan.cn/en/",
@@ -39,7 +39,10 @@
       "evaluate_covariate_balance_psm",
       "run_clinical_regression",
       "generate_rct_randomization",
-      "evaluate_agreement_reliability"
+      "evaluate_agreement_reliability",
+      "grade_evidence_sof",
+      "pool_multiple_imputation_rubin",
+      "adjust_multiple_testing_fdr"
     ]
   },
   "datasets": {
@@ -399,6 +402,102 @@
       "status": 200,
       "kind": "page",
       "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/stats/grade-evidence-certainty/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/stats/grade-evidence-certainty/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/stats/nnt-arr-clinical-significance/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/stats/nnt-arr-clinical-significance/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/tools/nnt-arr-calculator/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/tools/nnt-arr-calculator/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/multiple-imputation/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/multiple-imputation/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/missing-at-random/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/missing-at-random/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/benjamini-hochberg-fdr/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/benjamini-hochberg-fdr/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/bonferroni-correction/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/bonferroni-correction/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/interim-analysis/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/interim-analysis/",
+      "status": 200,
+      "kind": "page",
+      "checked_at": "2026-12-12"
     }
   ],
   "skills": [
@@ -712,6 +811,89 @@
         "https://global.jikeyan.cn/en/stats/bland-altman-agreement/",
         "https://jikeyan.cn/stats/cronbachs-alpha-reliability/",
         "https://global.jikeyan.cn/en/stats/cronbachs-alpha-reliability/"
+      ]
+    },
+    {
+      "name": "clinical-grade-sof",
+      "path": "skills/clinical-grade-sof",
+      "description": "GRADE certainty grading and summary-of-findings tables with assumed and corresponding risk, absolute risk difference, Altman NNT intervals, five downgrade and three upgrade domains, and Markdown or LaTeX output.",
+      "triggers": [
+        "GRADE",
+        "证据分级",
+        "summary of findings",
+        "certainty of evidence",
+        "NNT",
+        "absolute risk difference"
+      ],
+      "tools": [
+        "grade_evidence_sof"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/stats/grade-evidence-certainty/",
+        "https://global.jikeyan.cn/en/stats/grade-evidence-certainty/",
+        "https://jikeyan.cn/stats/nnt-arr-clinical-significance/",
+        "https://global.jikeyan.cn/en/stats/nnt-arr-clinical-significance/",
+        "https://jikeyan.cn/tools/nnt-arr-calculator/",
+        "https://global.jikeyan.cn/en/tools/nnt-arr-calculator/"
+      ]
+    },
+    {
+      "name": "missing-data-rubins-rules",
+      "path": "skills/missing-data-rubins-rules",
+      "description": "Rubin's Rules and Barnard-Rubin pooling for multiple imputation, with RIV, lambda, FMI, adjusted degrees of freedom, t-based intervals and a binary tipping-point 5x5 sensitivity grid.",
+      "triggers": [
+        "multiple imputation",
+        "多重插补",
+        "Rubin's rules",
+        "Barnard-Rubin",
+        "fraction of missing information",
+        "tipping point"
+      ],
+      "tools": [
+        "pool_multiple_imputation_rubin"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/glossary/multiple-imputation/",
+        "https://global.jikeyan.cn/en/glossary/multiple-imputation/",
+        "https://jikeyan.cn/glossary/missing-at-random/",
+        "https://global.jikeyan.cn/en/glossary/missing-at-random/"
+      ]
+    },
+    {
+      "name": "multiple-testing-and-group-sequential",
+      "path": "skills/multiple-testing-and-group-sequential",
+      "description": "Seven-method p-value adjustment with R stats::p.adjust parity and Lan-DeMets O'Brien-Fleming, Pocock or Hwang-Shih-DeCani group-sequential alpha spending, cumulative alpha and nominal boundary tables.",
+      "triggers": [
+        "multiple testing",
+        "多重检验",
+        "FDR",
+        "Bonferroni",
+        "Holm",
+        "group sequential",
+        "alpha spending",
+        "O'Brien-Fleming"
+      ],
+      "tools": [
+        "adjust_multiple_testing_fdr"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/glossary/benjamini-hochberg-fdr/",
+        "https://global.jikeyan.cn/en/glossary/benjamini-hochberg-fdr/",
+        "https://jikeyan.cn/glossary/bonferroni-correction/",
+        "https://global.jikeyan.cn/en/glossary/bonferroni-correction/",
+        "https://jikeyan.cn/glossary/interim-analysis/",
+        "https://global.jikeyan.cn/en/glossary/interim-analysis/"
       ]
     }
   ],
