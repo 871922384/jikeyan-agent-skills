@@ -51,6 +51,9 @@ SKILL_NAMES = [
     "multiple-testing-and-group-sequential",
     "clinical-competing-risks-cif",
     "clinical-network-meta-analysis",
+    "pubmed-clinical-queries",
+    "prisma-2020-systematic-review",
+    "jikeyan-open-research-api",
 ]
 
 # Endpoints the release gate verified as HTTP 200 before publishing.
@@ -117,6 +120,19 @@ RELEASE_VERIFIED = [
     "https://jipaiban.junshian.cn/.well-known/agent.json",
     "https://jipaiban.junshian.cn/llms-full.txt",
     "https://jipaiban.junshian.cn/catalog/shift-templates.json",
+    "https://global.jikeyan.cn/en/mesh/",
+    "https://global.jikeyan.cn/en/oa-papers/",
+    "https://global.jikeyan.cn/en/oa-directory/",
+    "https://global.jikeyan.cn/en/checklists/prisma/",
+    "https://global.jikeyan.cn/en/tools/prisma-2020-flow-diagram/",
+    "https://global.jikeyan.cn/api/v1/health",
+    "https://global.jikeyan.cn/api/v1/openapi.json",
+    "https://global.jikeyan.cn/api/v1/oa-papers/search?q=diabetes&limit=2",
+    "https://global.jikeyan.cn/api/v1/mesh/search?q=diabetes&limit=2",
+    "https://global.jikeyan.cn/api/v1/oa-journals/search?q=cardiology&limit=2",
+    "https://global.jikeyan.cn/api/v1/calculators/sample-size?type=two_proportions&p1=0.3&p2=0.2&alpha=0.05&power=0.8",
+    "https://global.jikeyan.cn/api/v1/calculators/table2x2?tp=40&fp=10&fn=10&tn=140",
+    "https://global.jikeyan.cn/api/v1/calculators/grade-risk?measure=OR&effect=0.72&ci_low=0.55&ci_high=0.94&acr=0.15",
 ]
 
 URL_ALLOWLIST = [
@@ -126,10 +142,17 @@ URL_ALLOWLIST = [
         r"\.well-known/(?:agent|mcp|openapi)\.json"
         r"|llms(?:-full)?\.txt"
         r"|api/catalog/[a-z-]+\.json"
+        r"|api/v1/(?:health|openapi\.json|oa-papers/search|mesh/search|oa-journals/search"
+        r"|calculators/(?:sample-size|table2x2|grade-risk))(?:\?[^\s]*)?"
         r"|journals/"
         r"|journals/[a-z0-9-]+/"
         r"|journals/subject/[a-z0-9-]+/"
         r"|en/"
+        r"|en/mesh/"
+        r"|en/oa-papers/"
+        r"|en/oa-directory/"
+        r"|en/checklists/[a-z0-9-]+/"
+        r"|en/tools/prisma-2020-flow-diagram/"
         r"|en/journals/(?:[a-z0-9-]+/)*"
         r"|glossary/"
         r"|glossary/[a-z0-9-]+/"
@@ -201,6 +224,11 @@ URL_ALLOWLIST = [
         r"|clinical-multiple-testing-fdr-cli"
         r"|clinical-competing-risks-cif-cli"
         r"|clinical-network-meta-analysis-cli"
+        r"|jikeyan-open-api-sdk"
+        r"|clinical-biostatistics-r-templates"
+        r"|pubmed-mesh-clinical-queries-cli"
+        r"|medical-systematic-review-prisma-cli"
+        r"|clinical-study-protocol-generator-cli"
         r"|871922384"
         r")(?:\.git)?/?"
     ),
@@ -251,7 +279,7 @@ def strip_trailing(url: str) -> str:
 
 
 class TestSkillFiles(unittest.TestCase):
-    def test_all_seventeen_skills_exist(self):
+    def test_all_twenty_skills_exist(self):
         for name in SKILL_NAMES:
             with self.subTest(skill=name):
                 path = ROOT / "skills" / name / "SKILL.md"
@@ -345,6 +373,20 @@ class TestSkillFiles(unittest.TestCase):
                 "run_network_meta_analysis",
                 "clinical-network-meta-analysis-cli",
             ],
+            "pubmed-clinical-queries": [
+                "build_pubmed_clinical_query",
+                "pubmed-mesh-clinical-queries-cli",
+            ],
+            "prisma-2020-systematic-review": [
+                "generate_prisma_2020_flow",
+                "medical-systematic-review-prisma-cli",
+            ],
+            "jikeyan-open-research-api": [
+                "search_open_access",
+                "lookup_doi_pmid",
+                "jikeyan-open-api-sdk",
+                "clinical-biostatistics-r-templates",
+            ],
         }
         for name, tools in expected.items():
             body = read(ROOT / "skills" / name / "SKILL.md")
@@ -364,8 +406,8 @@ class TestManifests(unittest.TestCase):
 
     def test_plugin_manifest(self):
         self.assertEqual(self.plugin["name"], "jikeyan-agent-skills")
-        self.assertEqual(self.plugin["version"], "1.5.0")
-        self.assertEqual(len(self.plugin["skills"]), 17)
+        self.assertEqual(self.plugin["version"], "1.6.0")
+        self.assertEqual(len(self.plugin["skills"]), 20)
         for rel in self.plugin["skills"]:
             path = (ROOT / rel).resolve()
             self.assertTrue(path.is_dir(), f"missing skill dir {rel}")
@@ -380,12 +422,12 @@ class TestManifests(unittest.TestCase):
         source = (ROOT / plugin["source"]).resolve()
         self.assertTrue(source.is_dir())
         self.assertTrue((source / ".claude-plugin" / "plugin.json").is_file())
-        self.assertEqual(len(plugin["skills"]), 17)
+        self.assertEqual(len(plugin["skills"]), 20)
         for rel in plugin["skills"]:
             self.assertTrue((ROOT / rel / "SKILL.md").is_file(), f"missing SKILL.md in {rel}")
 
-    def test_manifest_registers_seventeen_skills(self):
-        self.assertEqual(len(self.manifest["skills"]), 17)
+    def test_manifest_registers_twenty_skills(self):
+        self.assertEqual(len(self.manifest["skills"]), 20)
         names = [s["name"] for s in self.manifest["skills"]]
         self.assertEqual(names, SKILL_NAMES)
         for entry in self.manifest["skills"]:
@@ -418,7 +460,7 @@ class TestManifests(unittest.TestCase):
         self.assertEqual(mcp["api_keys"], "none")
         self.assertEqual(mcp["transport"], "stdio")
         self.assertIn("npx", mcp["install"])
-        self.assertEqual(len(mcp["tools"]), 25)
+        self.assertEqual(len(mcp["tools"]), 27)
 
     def test_compliance_block_lists_exclusions(self):
         excluded = self.manifest["compliance"]["excluded"]
@@ -460,6 +502,10 @@ class TestUrls(unittest.TestCase):
             "https://global.jikeyan.cn/api/catalog/phrasebank.json",
             "https://global.jikeyan.cn/api/catalog/glossary.json",
             "https://global.jikeyan.cn/api/catalog/oa-journals-search.json",
+            "https://global.jikeyan.cn/api/v1/openapi.json",
+            "https://global.jikeyan.cn/api/v1/health",
+            "https://global.jikeyan.cn/en/mesh/",
+            "https://global.jikeyan.cn/en/checklists/prisma/",
             "https://jipaiban.junshian.cn/catalog/shift-templates.json",
         ]
         for url in required:
@@ -490,6 +536,11 @@ class TestUrls(unittest.TestCase):
             "clinical-multiple-testing-fdr-cli",
             "clinical-competing-risks-cif-cli",
             "clinical-network-meta-analysis-cli",
+            "jikeyan-open-api-sdk",
+            "clinical-biostatistics-r-templates",
+            "clinical-study-protocol-generator-cli",
+            "pubmed-mesh-clinical-queries-cli",
+            "medical-systematic-review-prisma-cli",
         ):
             self.assertIn(f"https://github.com/871922384/{repo}", readme)
         for skill in SKILL_NAMES:

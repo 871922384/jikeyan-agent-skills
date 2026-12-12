@@ -1,6 +1,6 @@
 # jikeyan-agent-skills
 
-**17 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenClaw, Antigravity and friends. The v1.5.0 set adds Aalen-Johansen competing-risks CIF with the Gray (1988) test and Rücker (2012) graph-theoretical network meta-analysis with P-scores and node-splitting, on top of GRADE summary-of-findings, Rubin / Barnard-Rubin multiple-imputation pooling with tipping points, seven-method p-value adjustment with group-sequential alpha spending, Table 1, Table 2, propensity-score balance, meta-analysis, diagnostic accuracy with decision curves, survival analysis, agreement / reliability and reproducible randomization.
+**20 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenCode, Windsurf, OpenClaw, Antigravity and friends. The v1.6.0 set adds a ten-design PubMed / Europe PMC clinical query builder with PRISMA-S records, PRISMA 2020 flow and RoB 2 deliverables, and a zero-auth open research REST API skill, on top of Aalen-Johansen competing-risks CIF, Rücker (2012) network meta-analysis, GRADE summary-of-findings, Rubin / Barnard-Rubin multiple-imputation pooling, seven-method p-value adjustment with group-sequential alpha spending, Table 1, Table 2, propensity-score balance, meta-analysis, diagnostic accuracy with decision curves, survival analysis, agreement / reliability and reproducible randomization.
 
 ```bash
 npx skills add 871922384/jikeyan-agent-skills
@@ -10,9 +10,11 @@ npx skills add 871922384/jikeyan-agent-skills
 
 | | |
 |---|---|
-| **Skills** | 17 |
+| **Skills** | 20 |
+| **Release** | `v1.6.0` |
+| **Live URLs** | 20,431,056 indexable URLs across the public sites |
 | **Data records** | 49 statistical rules · 204 checklist items · 128 sentence patterns · 120 glossary terms · 7,500 journals · 21 shift templates · 141 holidays |
-| **MCP tools** | 25 read-only tools, zero authentication |
+| **MCP tools** | 27 read-only tools, zero authentication |
 | **Authentication** | none — no key, no account, no telemetry |
 | **Transport** | MCP over stdio, or a plain `GET` to static JSON |
 | **Licence** | MIT (code) · CC-BY-4.0 (datasets) |
@@ -25,7 +27,7 @@ npx skills add 871922384/jikeyan-agent-skills
 
 一套面向临床科研与排班场景的开源 Agent Skills。每个技能都是一个标准目录，内含 `SKILL.md`（YAML frontmatter + 触发条件 + 工作流 + 引用规范 + 合规边界），Agent 读到就会用。
 
-底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，25 个只读工具，零鉴权，v1.7.0）和**零鉴权公开 JSON 目录**（一次 `GET` 即可，无需注册）。统计技能另有零依赖 Python CLI 兜底。
+底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，27 个只读工具，零鉴权，v1.8.0）和**零鉴权公开 JSON / REST API**（一次 `GET` 即可，无需注册）。统计技能另有零依赖 Python CLI 兜底。
 
 ### 安装
 
@@ -50,7 +52,7 @@ cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
 
 各版本目录名略有差异（常见为 `~/.cursor/skills`、`~/.codex/skills`、`~/.openclaw/skills`，或工作区内的 `.agent/skills`）。以你的 agent 文档给出的路径为准；也可以直接把 `skills/` 软链进去。
 
-### 17 个技能
+### 20 个技能
 
 | 技能 | 解决什么 | 主要工具 |
 |---|---|---|
@@ -71,6 +73,9 @@ cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
 | [`multiple-testing-and-group-sequential`](skills/multiple-testing-and-group-sequential/SKILL.md) | 多重检验与成组序贯：7 法 p 值校正（与 R `stats::p.adjust()` 逐位对齐）、O'Brien-Fleming/Pocock/HSD α 消耗、累计 α 与名义边界 | `adjust_multiple_testing_fdr` · `clinical-multiple-testing-fdr-cli` |
 | [`clinical-competing-risks-cif`](skills/clinical-competing-risks-cif/SKILL.md) | 竞争风险：Aalen-Johansen CIF、Aalen 影响函数 SE 与 log-log 95% CI、landmark 1−KM 高估偏倚、CIF 分割恒等式、Gray 1988 K 组检验 | `analyze_competing_risks_cif` · `clinical-competing-risks-cif-cli` |
 | [`clinical-network-meta-analysis`](skills/clinical-network-meta-analysis/SKILL.md) | 网状 Meta：Rücker 2012 图论实现、多臂试验伪逆降权、FE/广义 DL τ²、Q 分解、全两两 League Table、P-score 排序、节点拆分 | `run_network_meta_analysis` · `clinical-network-meta-analysis-cli` |
+| [`pubmed-clinical-queries`](skills/pubmed-clinical-queries/SKILL.md) | 10 大研究设计 PubMed / Europe PMC 平衡布尔检索式、PICO 组合、broad/narrow 预设、PRISMA-S 记录表、MeSH 概念核校 | `build_pubmed_clinical_query` · `pubmed-mesh-clinical-queries-cli` |
+| [`prisma-2020-systematic-review`](skills/prisma-2020-systematic-review/SKILL.md) | PRISMA 2020 三阶段守恒流程图 SVG、RIS/BibTeX/CSV 三级去重、Cochrane RoB 2 交通灯与加权汇总图、27 项清单 | `generate_prisma_2020_flow` · `medical-systematic-review-prisma-cli` |
+| [`jikeyan-open-research-api`](skills/jikeyan-open-research-api/SKILL.md) | 免鉴权直调 `global.jikeyan.cn/api/v1/*`：75 万篇 OA 文献与 `.bib`/`.ris`、30,956 条 MeSH、27,063 本 OA 期刊、样本量/2×2/GRADE 计算器；Python + Node SDK | `search_open_access` · `lookup_doi_pmid` · `jikeyan-open-api-sdk` · `clinical-biostatistics-r-templates` |
 
 ### 接入 MCP（可选但推荐）
 
@@ -129,10 +134,15 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 
 | 仓库 | 作用 |
 |---|---|
-| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 25 个只读工具 + 8 数据集，`v1.7.0` |
+| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 27 个只读工具 + 8 数据集，`v1.8.0` |
 | [`open-biomedical-oa-journals`](https://github.com/871922384/open-biomedical-oa-journals) | 7,500 本 OA 期刊数据集 |
 | [`global-shift-calendars-2027-ics`](https://github.com/871922384/global-shift-calendars-2027-ics) | 12 国 2027 排班 `.ics` |
 | [`clinical-biostatistics-and-reporting-checklists`](https://github.com/871922384/clinical-biostatistics-and-reporting-checklists) | 生统规则与报告规范数据集 |
+| [`jikeyan-open-api-sdk`](https://github.com/871922384/jikeyan-open-api-sdk) | 公开 REST API 的 Python + TypeScript/Node SDK 与 CLI |
+| [`clinical-biostatistics-r-templates`](https://github.com/871922384/clinical-biostatistics-r-templates) | 16 个 R 4.x 临床生统脚本与合成数据 |
+| [`clinical-study-protocol-generator-cli`](https://github.com/871922384/clinical-study-protocol-generator-cli) | 10 类研究方案骨架 CLI |
+| [`pubmed-mesh-clinical-queries-cli`](https://github.com/871922384/pubmed-mesh-clinical-queries-cli) | 10 大设计 PubMed / Europe PMC 检索式 CLI |
+| [`medical-systematic-review-prisma-cli`](https://github.com/871922384/medical-systematic-review-prisma-cli) | PRISMA 2020 流程图、去重与 RoB 2 CLI |
 | [`medical-sample-size-calculator`](https://github.com/871922384/medical-sample-size-calculator) | 15 个样本量公式的零依赖 Python 包与 CLI |
 | [`pubmed-doi-open-access-cli`](https://github.com/871922384/pubmed-doi-open-access-cli) | DOI/PMID/PMCID 互查、BibTeX/RIS 与合法 OA 检索 |
 | [`clinical-research-figure-templates`](https://github.com/871922384/clinical-research-figure-templates) | 12 类出版级图表模板（Python SVG / R / matplotlib） |
@@ -149,7 +159,7 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 | [`clinical-multiple-testing-fdr-cli`](https://github.com/871922384/clinical-multiple-testing-fdr-cli) | `mt-calc`：7 法 p 值校正、成组序贯 α 消耗与边界 |
 | [`clinical-competing-risks-cif-cli`](https://github.com/871922384/clinical-competing-risks-cif-cli) | `cif-calc`：Aalen-Johansen CIF、Gray 检验、cause-specific Cox、Fine-Gray |
 | [`clinical-network-meta-analysis-cli`](https://github.com/871922384/clinical-network-meta-analysis-cli) | `nma-calc`：Rücker 2012 网状 Meta、P-score、League Table、节点拆分 |
-| [`jikeyan-agent-skills`](https://github.com/871922384/jikeyan-agent-skills) | 本仓库：17 个跨平台 Agent Skills |
+| [`jikeyan-agent-skills`](https://github.com/871922384/jikeyan-agent-skills) | 本仓库：20 个跨平台 Agent Skills |
 | [`awesome-free-clinical-research-tools`](https://github.com/871922384/awesome-free-clinical-research-tools) | 临床科研免费工具注解目录 |
 | [`awesome-shift-work-schedules-and-ics-templates`](https://github.com/871922384/awesome-shift-work-schedules-and-ics-templates) | 倒班与 `.ics` 模板注解目录 |
 | [`clinical-research-and-shift-templates`](https://github.com/871922384/clinical-research-and-shift-templates) | 科研与倒班可下载模板汇总 |
@@ -161,9 +171,9 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 
 ### What this is
 
-Fifteen standard Agent Skill directories. Each one ships a `SKILL.md` with YAML frontmatter, explicit trigger conditions, an MCP-first workflow with a zero-auth JSON fallback, a citation contract, and compliance boundaries.
+Twenty standard Agent Skill directories. Each one ships a `SKILL.md` with YAML frontmatter, explicit trigger conditions, an MCP-first workflow with a zero-auth JSON / REST fallback, a citation contract, and compliance boundaries.
 
-Under the hood: **`jikeyan-research-mcp`** (25 read-only tools over stdio, v1.7.0) and **static public JSON catalogs** (one `GET`, no signup). The statistics skills also ship zero-dependency Python CLIs as a fallback.
+Under the hood: **`jikeyan-research-mcp`** (27 read-only tools over stdio, v1.8.0) and **static public JSON catalogs plus a zero-auth REST API** (one `GET`, no signup). The statistics skills also ship zero-dependency Python CLIs as a fallback.
 
 ### Install
 
@@ -187,7 +197,7 @@ cp -R jikeyan-agent-skills/skills/* <your agent skills directory>/
 
 Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.openclaw/skills`, or a workspace `.agent/skills`). Use whatever your agent documents, or symlink `skills/` in.
 
-### The seventeen skills
+### The twenty skills
 
 | Skill | What it does | Primary tools |
 |---|---|---|
@@ -208,6 +218,9 @@ Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.op
 | `multiple-testing-and-group-sequential` | Seven-method p-value adjustment with R `p.adjust` parity; O'Brien-Fleming, Pocock and HSD alpha spending with exact boundaries | `adjust_multiple_testing_fdr` · `clinical-multiple-testing-fdr-cli` |
 | `clinical-competing-risks-cif` | Aalen-Johansen CIF with Aalen influence-function SE and log-log CIs, landmark 1 − KM bias, the CIF partition identity, and Gray's (1988) K-sample test | `analyze_competing_risks_cif` · `clinical-competing-risks-cif-cli` |
 | `clinical-network-meta-analysis` | Rücker (2012) graph-theoretical NMA, multi-arm pseudoinverse down-weighting, FE / generalised DL τ², Q decomposition, all-pairs league table, P-scores and node-splitting | `run_network_meta_analysis` · `clinical-network-meta-analysis-cli` |
+| `pubmed-clinical-queries` | Balanced PubMed / Europe PMC blocks for ten designs, PICO composition, broad/narrow presets, MeSH concept check and a PRISMA-S record | `build_pubmed_clinical_query` · `pubmed-mesh-clinical-queries-cli` |
+| `prisma-2020-systematic-review` | PRISMA 2020 three-stage conservation flow SVG, three-level RIS/BibTeX/CSV de-duplication, Cochrane RoB 2 traffic-light and weighted summary, 27-item checklist | `generate_prisma_2020_flow` · `medical-systematic-review-prisma-cli` |
+| `jikeyan-open-research-api` | Direct zero-auth calls to `global.jikeyan.cn/api/v1/*`: 750,000 OA papers with `.bib`/`.ris`, 30,956 MeSH descriptors, 27,063 OA journals, sample-size / 2×2 / GRADE calculators; Python + Node SDKs | `search_open_access` · `lookup_doi_pmid` · `jikeyan-open-api-sdk` · `clinical-biostatistics-r-templates` |
 
 ### Capability matrix
 
