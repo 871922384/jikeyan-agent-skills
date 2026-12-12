@@ -44,6 +44,8 @@ SKILL_NAMES = [
     "clinical-survival-analysis",
     "clinical-table1-generator",
     "propensity-score-matching-iptw",
+    "clinical-regression-table2",
+    "clinical-agreement-and-randomization",
 ]
 
 # Endpoints the release gate verified as HTTP 200 before publishing.
@@ -67,6 +69,24 @@ RELEASE_VERIFIED = [
     "https://jikeyan.cn/stats/stard-diagnostic-accuracy/",
     "https://jikeyan.cn/phrases/meta-analysis-prisma-heterogeneity/",
     "https://jikeyan.cn/calculators/survival-logrank/",
+    "https://jikeyan.cn/stats/linear-regression/",
+    "https://global.jikeyan.cn/en/stats/linear-regression/",
+    "https://jikeyan.cn/stats/logistic-regression/",
+    "https://global.jikeyan.cn/en/stats/logistic-regression/",
+    "https://jikeyan.cn/glossary/poisson-regression/",
+    "https://global.jikeyan.cn/en/glossary/poisson-regression/",
+    "https://jikeyan.cn/stats/consort-rct-reporting/",
+    "https://global.jikeyan.cn/en/stats/consort-rct-reporting/",
+    "https://jikeyan.cn/glossary/randomization/",
+    "https://global.jikeyan.cn/en/glossary/randomization/",
+    "https://jikeyan.cn/glossary/stratified-randomization/",
+    "https://global.jikeyan.cn/en/glossary/stratified-randomization/",
+    "https://jikeyan.cn/stats/cohens-kappa-icc/",
+    "https://global.jikeyan.cn/en/stats/cohens-kappa-icc/",
+    "https://jikeyan.cn/stats/bland-altman-agreement/",
+    "https://global.jikeyan.cn/en/stats/bland-altman-agreement/",
+    "https://jikeyan.cn/stats/cronbachs-alpha-reliability/",
+    "https://global.jikeyan.cn/en/stats/cronbachs-alpha-reliability/",
     "https://jipaiban.junshian.cn/.well-known/agent.json",
     "https://jipaiban.junshian.cn/llms-full.txt",
     "https://jipaiban.junshian.cn/catalog/shift-templates.json",
@@ -146,6 +166,9 @@ URL_ALLOWLIST = [
         r"|clinical-research-and-shift-templates"
         r"|clinical-table1-baseline-cli"
         r"|propensity-score-matching-cli"
+        r"|clinical-regression-models-cli"
+        r"|clinical-trial-randomization-cli"
+        r"|clinical-agreement-reliability-cli"
         r"|871922384"
         r")(?:\.git)?/?"
     ),
@@ -196,7 +219,7 @@ def strip_trailing(url: str) -> str:
 
 
 class TestSkillFiles(unittest.TestCase):
-    def test_all_ten_skills_exist(self):
+    def test_all_twelve_skills_exist(self):
         for name in SKILL_NAMES:
             with self.subTest(skill=name):
                 path = ROOT / "skills" / name / "SKILL.md"
@@ -269,6 +292,13 @@ class TestSkillFiles(unittest.TestCase):
             "clinical-survival-analysis": ["calculate_survival_km_logrank", "survival-analysis-km-logrank-cli"],
             "clinical-table1-generator": ["generate_clinical_table1", "clinical-table1-baseline-cli"],
             "propensity-score-matching-iptw": ["evaluate_covariate_balance_psm", "propensity-score-matching-cli"],
+            "clinical-regression-table2": ["run_clinical_regression", "clinical-regression-models-cli"],
+            "clinical-agreement-and-randomization": [
+                "generate_rct_randomization",
+                "evaluate_agreement_reliability",
+                "clinical-trial-randomization-cli",
+                "clinical-agreement-reliability-cli",
+            ],
         }
         for name, tools in expected.items():
             body = read(ROOT / "skills" / name / "SKILL.md")
@@ -288,8 +318,8 @@ class TestManifests(unittest.TestCase):
 
     def test_plugin_manifest(self):
         self.assertEqual(self.plugin["name"], "jikeyan-agent-skills")
-        self.assertEqual(self.plugin["version"], "1.2.0")
-        self.assertEqual(len(self.plugin["skills"]), 10)
+        self.assertEqual(self.plugin["version"], "1.3.0")
+        self.assertEqual(len(self.plugin["skills"]), 12)
         for rel in self.plugin["skills"]:
             path = (ROOT / rel).resolve()
             self.assertTrue(path.is_dir(), f"missing skill dir {rel}")
@@ -304,12 +334,12 @@ class TestManifests(unittest.TestCase):
         source = (ROOT / plugin["source"]).resolve()
         self.assertTrue(source.is_dir())
         self.assertTrue((source / ".claude-plugin" / "plugin.json").is_file())
-        self.assertEqual(len(plugin["skills"]), 10)
+        self.assertEqual(len(plugin["skills"]), 12)
         for rel in plugin["skills"]:
             self.assertTrue((ROOT / rel / "SKILL.md").is_file(), f"missing SKILL.md in {rel}")
 
-    def test_manifest_registers_ten_skills(self):
-        self.assertEqual(len(self.manifest["skills"]), 10)
+    def test_manifest_registers_twelve_skills(self):
+        self.assertEqual(len(self.manifest["skills"]), 12)
         names = [s["name"] for s in self.manifest["skills"]]
         self.assertEqual(names, SKILL_NAMES)
         for entry in self.manifest["skills"]:
@@ -342,7 +372,7 @@ class TestManifests(unittest.TestCase):
         self.assertEqual(mcp["api_keys"], "none")
         self.assertEqual(mcp["transport"], "stdio")
         self.assertIn("npx", mcp["install"])
-        self.assertEqual(len(mcp["tools"]), 17)
+        self.assertEqual(len(mcp["tools"]), 20)
 
     def test_compliance_block_lists_exclusions(self):
         excluded = self.manifest["compliance"]["excluded"]

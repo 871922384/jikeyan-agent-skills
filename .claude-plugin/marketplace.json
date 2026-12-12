@@ -5,15 +5,15 @@
     "url": "https://global.jikeyan.cn"
   },
   "metadata": {
-    "description": "Clinical research and shift-scheduling skills backed by zero-authentication public JSON catalogs and the jikeyan-research-mcp server.",
-    "version": "1.2.0"
+    "description": "Clinical research and shift-scheduling skills backed by zero-authentication public JSON catalogs and the jikeyan-research-mcp server (20 tools).",
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "jikeyan-agent-skills",
       "source": "./",
-      "description": "10 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 generation, and propensity-score / IPTW covariate balance.",
-      "version": "1.2.0",
+      "description": "12 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 and Table 2 generation, propensity-score / IPTW covariate balance, reproducible RCT randomization with SHA-256 audit digests, and agreement / reliability analysis (kappa, Gwet AC1, six ICC forms, Bland-Altman, Cronbach alpha).",
+      "version": "1.3.0",
       "author": {
         "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
         "url": "https://global.jikeyan.cn"
@@ -32,7 +32,16 @@
         "survival-analysis",
         "clinical-table1",
         "propensity-score",
-        "covariate-balance"
+        "covariate-balance",
+        "clinical-regression",
+        "randomization",
+        "rct",
+        "agreement",
+        "reliability",
+        "kappa",
+        "icc",
+        "bland-altman",
+        "cronbach-alpha"
       ],
       "skills": [
         "./skills/clinical-biostatistics-selector",
@@ -44,7 +53,9 @@
         "./skills/diagnostic-accuracy-and-dca",
         "./skills/clinical-survival-analysis",
         "./skills/clinical-table1-generator",
-        "./skills/propensity-score-matching-iptw"
+        "./skills/propensity-score-matching-iptw",
+        "./skills/clinical-regression-table2",
+        "./skills/clinical-agreement-and-randomization"
       ]
     }
   ]
