@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Clinical research and shift-scheduling skills backed by zero-authentication public JSON catalogs and the jikeyan-research-mcp server.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "jikeyan-agent-skills",
       "source": "./",
-      "description": "8 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, and survival analysis.",
-      "version": "1.1.0",
+      "description": "10 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 generation, and propensity-score / IPTW covariate balance.",
+      "version": "1.2.0",
       "author": {
         "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
         "url": "https://global.jikeyan.cn"
@@ -29,7 +29,10 @@
         "shift-work",
         "meta-analysis",
         "diagnostic-accuracy",
-        "survival-analysis"
+        "survival-analysis",
+        "clinical-table1",
+        "propensity-score",
+        "covariate-balance"
       ],
       "skills": [
         "./skills/clinical-biostatistics-selector",
@@ -39,7 +42,9 @@
         "./skills/shift-work-ics-planner",
         "./skills/clinical-meta-analysis",
         "./skills/diagnostic-accuracy-and-dca",
-        "./skills/clinical-survival-analysis"
+        "./skills/clinical-survival-analysis",
+        "./skills/clinical-table1-generator",
+        "./skills/propensity-score-matching-iptw"
       ]
     }
   ]

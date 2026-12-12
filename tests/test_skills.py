@@ -42,6 +42,8 @@ SKILL_NAMES = [
     "clinical-meta-analysis",
     "diagnostic-accuracy-and-dca",
     "clinical-survival-analysis",
+    "clinical-table1-generator",
+    "propensity-score-matching-iptw",
 ]
 
 # Endpoints the release gate verified as HTTP 200 before publishing.
@@ -96,6 +98,7 @@ URL_ALLOWLIST = [
         r"|stats/[a-z0-9-]+/"
         r"|en/tools/[a-z0-9-]+/"
         r"|en/stats/[a-z0-9-]+/"
+        r"|en/glossary/[a-z0-9-]+/"
         r"|en/phrases/[a-z0-9-]+/"
         r"|en/calculators/[a-z0-9-]+/"
         r")"
@@ -141,6 +144,8 @@ URL_ALLOWLIST = [
         r"|awesome-free-clinical-research-tools"
         r"|awesome-shift-work-schedules-and-ics-templates"
         r"|clinical-research-and-shift-templates"
+        r"|clinical-table1-baseline-cli"
+        r"|propensity-score-matching-cli"
         r"|871922384"
         r")(?:\.git)?/?"
     ),
@@ -191,7 +196,7 @@ def strip_trailing(url: str) -> str:
 
 
 class TestSkillFiles(unittest.TestCase):
-    def test_all_eight_skills_exist(self):
+    def test_all_ten_skills_exist(self):
         for name in SKILL_NAMES:
             with self.subTest(skill=name):
                 path = ROOT / "skills" / name / "SKILL.md"
@@ -262,6 +267,8 @@ class TestSkillFiles(unittest.TestCase):
             "clinical-meta-analysis": ["run_meta_analysis", "meta-analysis-calculator-cli"],
             "diagnostic-accuracy-and-dca": ["evaluate_diagnostic_accuracy", "diagnostic-test-accuracy-cli"],
             "clinical-survival-analysis": ["calculate_survival_km_logrank", "survival-analysis-km-logrank-cli"],
+            "clinical-table1-generator": ["generate_clinical_table1", "clinical-table1-baseline-cli"],
+            "propensity-score-matching-iptw": ["evaluate_covariate_balance_psm", "propensity-score-matching-cli"],
         }
         for name, tools in expected.items():
             body = read(ROOT / "skills" / name / "SKILL.md")
@@ -281,8 +288,8 @@ class TestManifests(unittest.TestCase):
 
     def test_plugin_manifest(self):
         self.assertEqual(self.plugin["name"], "jikeyan-agent-skills")
-        self.assertEqual(self.plugin["version"], "1.1.0")
-        self.assertEqual(len(self.plugin["skills"]), 8)
+        self.assertEqual(self.plugin["version"], "1.2.0")
+        self.assertEqual(len(self.plugin["skills"]), 10)
         for rel in self.plugin["skills"]:
             path = (ROOT / rel).resolve()
             self.assertTrue(path.is_dir(), f"missing skill dir {rel}")
@@ -297,12 +304,12 @@ class TestManifests(unittest.TestCase):
         source = (ROOT / plugin["source"]).resolve()
         self.assertTrue(source.is_dir())
         self.assertTrue((source / ".claude-plugin" / "plugin.json").is_file())
-        self.assertEqual(len(plugin["skills"]), 8)
+        self.assertEqual(len(plugin["skills"]), 10)
         for rel in plugin["skills"]:
             self.assertTrue((ROOT / rel / "SKILL.md").is_file(), f"missing SKILL.md in {rel}")
 
-    def test_manifest_registers_eight_skills(self):
-        self.assertEqual(len(self.manifest["skills"]), 8)
+    def test_manifest_registers_ten_skills(self):
+        self.assertEqual(len(self.manifest["skills"]), 10)
         names = [s["name"] for s in self.manifest["skills"]]
         self.assertEqual(names, SKILL_NAMES)
         for entry in self.manifest["skills"]:
@@ -335,7 +342,7 @@ class TestManifests(unittest.TestCase):
         self.assertEqual(mcp["api_keys"], "none")
         self.assertEqual(mcp["transport"], "stdio")
         self.assertIn("npx", mcp["install"])
-        self.assertEqual(len(mcp["tools"]), 15)
+        self.assertEqual(len(mcp["tools"]), 17)
 
     def test_compliance_block_lists_exclusions(self):
         excluded = self.manifest["compliance"]["excluded"]
@@ -397,6 +404,8 @@ class TestUrls(unittest.TestCase):
             "meta-analysis-calculator-cli",
             "diagnostic-test-accuracy-cli",
             "survival-analysis-km-logrank-cli",
+            "clinical-table1-baseline-cli",
+            "propensity-score-matching-cli",
         ):
             self.assertIn(f"https://github.com/871922384/{repo}", readme)
         for skill in SKILL_NAMES:

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "name": "jikeyan-agent-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "generated_at": "2026-12-12",
   "license": "MIT",
   "homepage": "https://global.jikeyan.cn/en/",
@@ -34,7 +34,9 @@
       "design_clinical_study_protocol",
       "run_meta_analysis",
       "evaluate_diagnostic_accuracy",
-      "calculate_survival_km_logrank"
+      "calculate_survival_km_logrank",
+      "generate_clinical_table1",
+      "evaluate_covariate_balance_psm"
     ]
   },
   "datasets": {
@@ -238,6 +240,54 @@
       "status": 200,
       "kind": "calculator",
       "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/phrases/baseline-table-one/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/phrases/baseline-table-one/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/smd-hedges-g/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/smd-hedges-g/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/stats/propensity-score-matching/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/stats/propensity-score-matching/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/propensity-score-matching/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/propensity-score-matching/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
     }
   ],
   "skills": [
@@ -434,6 +484,56 @@
         "https://jikeyan.cn/tools/kaplan-meier-estimator/",
         "https://global.jikeyan.cn/en/tools/kaplan-meier-estimator/",
         "https://jikeyan.cn/calculators/survival-logrank/"
+      ]
+    },
+    {
+      "name": "clinical-table1-generator",
+      "path": "skills/clinical-table1-generator",
+      "description": "Publication-ready clinical Table 1 with Mean ± SD / Welch t or ANOVA, Median [Q1, Q3] / Mann-Whitney or Kruskal-Wallis, n (%) with chi-square or exact Fisher, missing counts and SMD in Markdown or LaTeX booktabs.",
+      "triggers": [
+        "Table 1",
+        "基线表",
+        "基线特征",
+        "SMD",
+        "median IQR",
+        "Fisher exact"
+      ],
+      "tools": [
+        "generate_clinical_table1"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/phrases/baseline-table-one/",
+        "https://global.jikeyan.cn/en/phrases/baseline-table-one/",
+        "https://jikeyan.cn/glossary/smd-hedges-g/"
+      ]
+    },
+    {
+      "name": "propensity-score-matching-iptw",
+      "path": "skills/propensity-score-matching-iptw",
+      "description": "Propensity-score matching and IPTW covariate-balance diagnostics with per-covariate means and SDs, signed SMD, variance ratio, Kish ESS and weighted before/after comparison.",
+      "triggers": [
+        "倾向性评分",
+        "PSM",
+        "IPTW",
+        "协变量平衡",
+        "SMD",
+        "Kish ESS"
+      ],
+      "tools": [
+        "evaluate_covariate_balance_psm"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/stats/propensity-score-matching/",
+        "https://global.jikeyan.cn/en/stats/propensity-score-matching/",
+        "https://jikeyan.cn/glossary/propensity-score-matching/"
       ]
     }
   ],
