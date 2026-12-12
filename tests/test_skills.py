@@ -49,6 +49,8 @@ SKILL_NAMES = [
     "clinical-grade-sof",
     "missing-data-rubins-rules",
     "multiple-testing-and-group-sequential",
+    "clinical-competing-risks-cif",
+    "clinical-network-meta-analysis",
 ]
 
 # Endpoints the release gate verified as HTTP 200 before publishing.
@@ -106,6 +108,12 @@ RELEASE_VERIFIED = [
     "https://global.jikeyan.cn/en/glossary/bonferroni-correction/",
     "https://jikeyan.cn/glossary/interim-analysis/",
     "https://global.jikeyan.cn/en/glossary/interim-analysis/",
+    "https://jikeyan.cn/stats/competing-risks-analysis/",
+    "https://global.jikeyan.cn/en/stats/competing-risks-analysis/",
+    "https://jikeyan.cn/glossary/fine-gray-competing-risks/",
+    "https://global.jikeyan.cn/en/glossary/fine-gray-competing-risks/",
+    "https://jikeyan.cn/glossary/network-meta-analysis/",
+    "https://global.jikeyan.cn/en/glossary/network-meta-analysis/",
     "https://jipaiban.junshian.cn/.well-known/agent.json",
     "https://jipaiban.junshian.cn/llms-full.txt",
     "https://jipaiban.junshian.cn/catalog/shift-templates.json",
@@ -191,6 +199,8 @@ URL_ALLOWLIST = [
         r"|clinical-evidence-grading-grade-cli"
         r"|missing-data-rubins-rules-cli"
         r"|clinical-multiple-testing-fdr-cli"
+        r"|clinical-competing-risks-cif-cli"
+        r"|clinical-network-meta-analysis-cli"
         r"|871922384"
         r")(?:\.git)?/?"
     ),
@@ -241,7 +251,7 @@ def strip_trailing(url: str) -> str:
 
 
 class TestSkillFiles(unittest.TestCase):
-    def test_all_fifteen_skills_exist(self):
+    def test_all_seventeen_skills_exist(self):
         for name in SKILL_NAMES:
             with self.subTest(skill=name):
                 path = ROOT / "skills" / name / "SKILL.md"
@@ -327,6 +337,14 @@ class TestSkillFiles(unittest.TestCase):
                 "adjust_multiple_testing_fdr",
                 "clinical-multiple-testing-fdr-cli",
             ],
+            "clinical-competing-risks-cif": [
+                "analyze_competing_risks_cif",
+                "clinical-competing-risks-cif-cli",
+            ],
+            "clinical-network-meta-analysis": [
+                "run_network_meta_analysis",
+                "clinical-network-meta-analysis-cli",
+            ],
         }
         for name, tools in expected.items():
             body = read(ROOT / "skills" / name / "SKILL.md")
@@ -346,8 +364,8 @@ class TestManifests(unittest.TestCase):
 
     def test_plugin_manifest(self):
         self.assertEqual(self.plugin["name"], "jikeyan-agent-skills")
-        self.assertEqual(self.plugin["version"], "1.4.0")
-        self.assertEqual(len(self.plugin["skills"]), 15)
+        self.assertEqual(self.plugin["version"], "1.5.0")
+        self.assertEqual(len(self.plugin["skills"]), 17)
         for rel in self.plugin["skills"]:
             path = (ROOT / rel).resolve()
             self.assertTrue(path.is_dir(), f"missing skill dir {rel}")
@@ -362,12 +380,12 @@ class TestManifests(unittest.TestCase):
         source = (ROOT / plugin["source"]).resolve()
         self.assertTrue(source.is_dir())
         self.assertTrue((source / ".claude-plugin" / "plugin.json").is_file())
-        self.assertEqual(len(plugin["skills"]), 15)
+        self.assertEqual(len(plugin["skills"]), 17)
         for rel in plugin["skills"]:
             self.assertTrue((ROOT / rel / "SKILL.md").is_file(), f"missing SKILL.md in {rel}")
 
-    def test_manifest_registers_fifteen_skills(self):
-        self.assertEqual(len(self.manifest["skills"]), 15)
+    def test_manifest_registers_seventeen_skills(self):
+        self.assertEqual(len(self.manifest["skills"]), 17)
         names = [s["name"] for s in self.manifest["skills"]]
         self.assertEqual(names, SKILL_NAMES)
         for entry in self.manifest["skills"]:
@@ -400,7 +418,7 @@ class TestManifests(unittest.TestCase):
         self.assertEqual(mcp["api_keys"], "none")
         self.assertEqual(mcp["transport"], "stdio")
         self.assertIn("npx", mcp["install"])
-        self.assertEqual(len(mcp["tools"]), 23)
+        self.assertEqual(len(mcp["tools"]), 25)
 
     def test_compliance_block_lists_exclusions(self):
         excluded = self.manifest["compliance"]["excluded"]
@@ -470,6 +488,8 @@ class TestUrls(unittest.TestCase):
             "clinical-evidence-grading-grade-cli",
             "missing-data-rubins-rules-cli",
             "clinical-multiple-testing-fdr-cli",
+            "clinical-competing-risks-cif-cli",
+            "clinical-network-meta-analysis-cli",
         ):
             self.assertIn(f"https://github.com/871922384/{repo}", readme)
         for skill in SKILL_NAMES:

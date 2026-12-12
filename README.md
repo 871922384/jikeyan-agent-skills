@@ -1,6 +1,6 @@
 # jikeyan-agent-skills
 
-**15 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenClaw, Antigravity and friends. The v1.4.0 set adds GRADE summary-of-findings, Rubin / Barnard-Rubin multiple-imputation pooling with tipping points, and seven-method p-value adjustment with group-sequential alpha spending on top of Table 1, Table 2, propensity-score balance, meta-analysis, diagnostic accuracy with decision curves, survival analysis, agreement / reliability and reproducible randomization.
+**17 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenClaw, Antigravity and friends. The v1.5.0 set adds Aalen-Johansen competing-risks CIF with the Gray (1988) test and Rücker (2012) graph-theoretical network meta-analysis with P-scores and node-splitting, on top of GRADE summary-of-findings, Rubin / Barnard-Rubin multiple-imputation pooling with tipping points, seven-method p-value adjustment with group-sequential alpha spending, Table 1, Table 2, propensity-score balance, meta-analysis, diagnostic accuracy with decision curves, survival analysis, agreement / reliability and reproducible randomization.
 
 ```bash
 npx skills add 871922384/jikeyan-agent-skills
@@ -10,9 +10,9 @@ npx skills add 871922384/jikeyan-agent-skills
 
 | | |
 |---|---|
-| **Skills** | 15 |
+| **Skills** | 17 |
 | **Data records** | 49 statistical rules · 204 checklist items · 128 sentence patterns · 120 glossary terms · 7,500 journals · 21 shift templates · 141 holidays |
-| **MCP tools** | 23 read-only tools, zero authentication |
+| **MCP tools** | 25 read-only tools, zero authentication |
 | **Authentication** | none — no key, no account, no telemetry |
 | **Transport** | MCP over stdio, or a plain `GET` to static JSON |
 | **Licence** | MIT (code) · CC-BY-4.0 (datasets) |
@@ -25,7 +25,7 @@ npx skills add 871922384/jikeyan-agent-skills
 
 一套面向临床科研与排班场景的开源 Agent Skills。每个技能都是一个标准目录，内含 `SKILL.md`（YAML frontmatter + 触发条件 + 工作流 + 引用规范 + 合规边界），Agent 读到就会用。
 
-底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，23 个只读工具，零鉴权，v1.6.0）和**零鉴权公开 JSON 目录**（一次 `GET` 即可，无需注册）。新增的八个统计技能另有零依赖 Python CLI 兜底。
+底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，25 个只读工具，零鉴权，v1.7.0）和**零鉴权公开 JSON 目录**（一次 `GET` 即可，无需注册）。统计技能另有零依赖 Python CLI 兜底。
 
 ### 安装
 
@@ -50,7 +50,7 @@ cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
 
 各版本目录名略有差异（常见为 `~/.cursor/skills`、`~/.codex/skills`、`~/.openclaw/skills`，或工作区内的 `.agent/skills`）。以你的 agent 文档给出的路径为准；也可以直接把 `skills/` 软链进去。
 
-### 15 个技能
+### 17 个技能
 
 | 技能 | 解决什么 | 主要工具 |
 |---|---|---|
@@ -69,6 +69,8 @@ cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
 | [`clinical-grade-sof`](skills/clinical-grade-sof/SKILL.md) | GRADE 证据分级与 SoF：OR/RR/HR → 每千人假定/对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX 证据概要表 | `grade_evidence_sof` · `clinical-evidence-grading-grade-cli` |
 | [`missing-data-rubins-rules`](skills/missing-data-rubins-rules/SKILL.md) | 多重插补 Rubin 合并：Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、t 区间与 p 值、二元 tipping-point 5×5 敏感性网格 | `pool_multiple_imputation_rubin` · `missing-data-rubins-rules-cli` |
 | [`multiple-testing-and-group-sequential`](skills/multiple-testing-and-group-sequential/SKILL.md) | 多重检验与成组序贯：7 法 p 值校正（与 R `stats::p.adjust()` 逐位对齐）、O'Brien-Fleming/Pocock/HSD α 消耗、累计 α 与名义边界 | `adjust_multiple_testing_fdr` · `clinical-multiple-testing-fdr-cli` |
+| [`clinical-competing-risks-cif`](skills/clinical-competing-risks-cif/SKILL.md) | 竞争风险：Aalen-Johansen CIF、Aalen 影响函数 SE 与 log-log 95% CI、landmark 1−KM 高估偏倚、CIF 分割恒等式、Gray 1988 K 组检验 | `analyze_competing_risks_cif` · `clinical-competing-risks-cif-cli` |
+| [`clinical-network-meta-analysis`](skills/clinical-network-meta-analysis/SKILL.md) | 网状 Meta：Rücker 2012 图论实现、多臂试验伪逆降权、FE/广义 DL τ²、Q 分解、全两两 League Table、P-score 排序、节点拆分 | `run_network_meta_analysis` · `clinical-network-meta-analysis-cli` |
 
 ### 接入 MCP（可选但推荐）
 
@@ -127,7 +129,7 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 
 | 仓库 | 作用 |
 |---|---|
-| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 23 个只读工具 + 8 数据集，`v1.6.0` |
+| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 25 个只读工具 + 8 数据集，`v1.7.0` |
 | [`open-biomedical-oa-journals`](https://github.com/871922384/open-biomedical-oa-journals) | 7,500 本 OA 期刊数据集 |
 | [`global-shift-calendars-2027-ics`](https://github.com/871922384/global-shift-calendars-2027-ics) | 12 国 2027 排班 `.ics` |
 | [`clinical-biostatistics-and-reporting-checklists`](https://github.com/871922384/clinical-biostatistics-and-reporting-checklists) | 生统规则与报告规范数据集 |
@@ -145,7 +147,9 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 | [`clinical-evidence-grading-grade-cli`](https://github.com/871922384/clinical-evidence-grading-grade-cli) | `grade-calc`：GRADE 证据分级、SoF、Altman NNT 区间 |
 | [`missing-data-rubins-rules-cli`](https://github.com/871922384/missing-data-rubins-rules-cli) | `rubin-calc`：Rubin/Barnard-Rubin 合并、FMI、tipping point |
 | [`clinical-multiple-testing-fdr-cli`](https://github.com/871922384/clinical-multiple-testing-fdr-cli) | `mt-calc`：7 法 p 值校正、成组序贯 α 消耗与边界 |
-| [`jikeyan-agent-skills`](https://github.com/871922384/jikeyan-agent-skills) | 本仓库：15 个跨平台 Agent Skills |
+| [`clinical-competing-risks-cif-cli`](https://github.com/871922384/clinical-competing-risks-cif-cli) | `cif-calc`：Aalen-Johansen CIF、Gray 检验、cause-specific Cox、Fine-Gray |
+| [`clinical-network-meta-analysis-cli`](https://github.com/871922384/clinical-network-meta-analysis-cli) | `nma-calc`：Rücker 2012 网状 Meta、P-score、League Table、节点拆分 |
+| [`jikeyan-agent-skills`](https://github.com/871922384/jikeyan-agent-skills) | 本仓库：17 个跨平台 Agent Skills |
 | [`awesome-free-clinical-research-tools`](https://github.com/871922384/awesome-free-clinical-research-tools) | 临床科研免费工具注解目录 |
 | [`awesome-shift-work-schedules-and-ics-templates`](https://github.com/871922384/awesome-shift-work-schedules-and-ics-templates) | 倒班与 `.ics` 模板注解目录 |
 | [`clinical-research-and-shift-templates`](https://github.com/871922384/clinical-research-and-shift-templates) | 科研与倒班可下载模板汇总 |
@@ -159,7 +163,7 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 
 Fifteen standard Agent Skill directories. Each one ships a `SKILL.md` with YAML frontmatter, explicit trigger conditions, an MCP-first workflow with a zero-auth JSON fallback, a citation contract, and compliance boundaries.
 
-Under the hood: **`jikeyan-research-mcp`** (23 read-only tools over stdio, v1.6.0) and **static public JSON catalogs** (one `GET`, no signup). The eight statistics skills also ship zero-dependency Python CLIs as a fallback.
+Under the hood: **`jikeyan-research-mcp`** (25 read-only tools over stdio, v1.7.0) and **static public JSON catalogs** (one `GET`, no signup). The statistics skills also ship zero-dependency Python CLIs as a fallback.
 
 ### Install
 
@@ -183,7 +187,7 @@ cp -R jikeyan-agent-skills/skills/* <your agent skills directory>/
 
 Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.openclaw/skills`, or a workspace `.agent/skills`). Use whatever your agent documents, or symlink `skills/` in.
 
-### The fifteen skills
+### The seventeen skills
 
 | Skill | What it does | Primary tools |
 |---|---|---|
@@ -202,6 +206,8 @@ Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.op
 | `clinical-grade-sof` | GRADE certainty and SoF: OR/RR/HR to assumed and corresponding risk, ARD, Altman NNT intervals, five downgrade and three upgrade domains, Markdown + LaTeX | `grade_evidence_sof` · `clinical-evidence-grading-grade-cli` |
 | `missing-data-rubins-rules` | Rubin and Barnard-Rubin pooling: RIV, λ, FMI, adjusted df, t-based CI and p-value; binary tipping-point 5×5 grid | `pool_multiple_imputation_rubin` · `missing-data-rubins-rules-cli` |
 | `multiple-testing-and-group-sequential` | Seven-method p-value adjustment with R `p.adjust` parity; O'Brien-Fleming, Pocock and HSD alpha spending with exact boundaries | `adjust_multiple_testing_fdr` · `clinical-multiple-testing-fdr-cli` |
+| `clinical-competing-risks-cif` | Aalen-Johansen CIF with Aalen influence-function SE and log-log CIs, landmark 1 − KM bias, the CIF partition identity, and Gray's (1988) K-sample test | `analyze_competing_risks_cif` · `clinical-competing-risks-cif-cli` |
+| `clinical-network-meta-analysis` | Rücker (2012) graph-theoretical NMA, multi-arm pseudoinverse down-weighting, FE / generalised DL τ², Q decomposition, all-pairs league table, P-scores and node-splitting | `run_network_meta_analysis` · `clinical-network-meta-analysis-cli` |
 
 ### Capability matrix
 

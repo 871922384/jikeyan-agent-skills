@@ -1,7 +1,7 @@
 {
   "name": "jikeyan-agent-skills",
-  "version": "1.4.0",
-  "description": "15 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 and Table 2 generation, propensity-score / IPTW covariate balance, reproducible RCT randomization with SHA-256 audit digests, agreement / reliability analysis (kappa, Gwet AC1, six ICC forms, Bland-Altman, Cronbach alpha), GRADE summary-of-findings with Altman NNT intervals, Rubin / Barnard-Rubin multiple-imputation pooling with tipping points, and seven-method p-value adjustment with group-sequential alpha spending.",
+  "version": "1.5.0",
+  "description": "17 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 and Table 2 generation, propensity-score / IPTW covariate balance, reproducible RCT randomization with SHA-256 audit digests, agreement / reliability analysis (kappa, Gwet AC1, six ICC forms, Bland-Altman, Cronbach alpha), GRADE summary-of-findings with Altman NNT intervals, Rubin / Barnard-Rubin multiple-imputation pooling with tipping points, seven-method p-value adjustment with group-sequential alpha spending, Aalen-Johansen competing-risks CIF with the Gray (1988) test, and Rücker (2012) graph-theoretical network meta-analysis with P-scores and node-splitting.",
   "author": {
     "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
     "url": "https://global.jikeyan.cn"
@@ -47,7 +47,15 @@
     "multiple-testing",
     "fdr",
     "group-sequential",
-    "alpha-spending"
+    "alpha-spending",
+    "competing-risks",
+    "cumulative-incidence",
+    "aalen-johansen",
+    "gray-test",
+    "network-meta-analysis",
+    "p-score",
+    "node-splitting",
+    "league-table"
   ],
   "skills": [
     "./skills/clinical-biostatistics-selector",
@@ -64,6 +72,8 @@
     "./skills/clinical-agreement-and-randomization",
     "./skills/clinical-grade-sof",
     "./skills/missing-data-rubins-rules",
-    "./skills/multiple-testing-and-group-sequential"
+    "./skills/multiple-testing-and-group-sequential",
+    "./skills/clinical-competing-risks-cif",
+    "./skills/clinical-network-meta-analysis"
   ]
 }

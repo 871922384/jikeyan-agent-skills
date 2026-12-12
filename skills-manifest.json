@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "name": "jikeyan-agent-skills",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "generated_at": "2026-12-12",
   "license": "MIT",
   "homepage": "https://global.jikeyan.cn/en/",
@@ -42,7 +42,9 @@
       "evaluate_agreement_reliability",
       "grade_evidence_sof",
       "pool_multiple_imputation_rubin",
-      "adjust_multiple_testing_fdr"
+      "adjust_multiple_testing_fdr",
+      "analyze_competing_risks_cif",
+      "run_network_meta_analysis"
     ]
   },
   "datasets": {
@@ -498,6 +500,36 @@
       "status": 200,
       "kind": "page",
       "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/stats/competing-risks-analysis/",
+      "status": 200,
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/stats/competing-risks-analysis/",
+      "status": 200,
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/fine-gray-competing-risks/",
+      "status": 200,
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/fine-gray-competing-risks/",
+      "status": 200,
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/glossary/network-meta-analysis/",
+      "status": 200,
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/glossary/network-meta-analysis/",
+      "status": 200,
+      "checked_at": "2026-12-12"
     }
   ],
   "skills": [
@@ -894,6 +926,64 @@
         "https://global.jikeyan.cn/en/glossary/bonferroni-correction/",
         "https://jikeyan.cn/glossary/interim-analysis/",
         "https://global.jikeyan.cn/en/glossary/interim-analysis/"
+      ]
+    },
+    {
+      "name": "clinical-competing-risks-cif",
+      "path": "skills/clinical-competing-risks-cif",
+      "description": "Aalen-Johansen cumulative incidence functions with Aalen influence-function standard errors, log-log 95% confidence intervals, landmark CIF and 1 - KM bias, the sum_k CIF_k + S_event_free = 1 partition, and Gray's (1988) K-sample test for competing-risks data.",
+      "triggers": [
+        "competing risks",
+        "竞争风险",
+        "cumulative incidence",
+        "累积发生率",
+        "CIF",
+        "Aalen-Johansen",
+        "Gray test",
+        "Gray 检验"
+      ],
+      "tools": [
+        "analyze_competing_risks_cif"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/stats/competing-risks-analysis/",
+        "https://global.jikeyan.cn/en/stats/competing-risks-analysis/",
+        "https://jikeyan.cn/glossary/fine-gray-competing-risks/",
+        "https://global.jikeyan.cn/en/glossary/fine-gray-competing-risks/"
+      ]
+    },
+    {
+      "name": "clinical-network-meta-analysis",
+      "path": "skills/clinical-network-meta-analysis",
+      "description": "Frequentist graph-theoretical network meta-analysis (Rücker 2012) with multi-arm pseudoinverse down-weighting, fixed-effect and generalised DerSimonian-Laird random effects, tau-squared and Q decomposition, all-pairs league tables, Rücker & Schwarzer (2015) P-scores and node-splitting.",
+      "triggers": [
+        "network meta-analysis",
+        "网状 Meta 分析",
+        "indirect comparison",
+        "间接比较",
+        "P-score",
+        "league table",
+        "node-splitting",
+        "inconsistency"
+      ],
+      "tools": [
+        "run_network_meta_analysis"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/glossary/network-meta-analysis/",
+        "https://global.jikeyan.cn/en/glossary/network-meta-analysis/",
+        "https://jikeyan.cn/tools/forest-plot-builder/",
+        "https://global.jikeyan.cn/en/tools/forest-plot-builder/",
+        "https://jikeyan.cn/phrases/meta-analysis-prisma-heterogeneity/",
+        "https://global.jikeyan.cn/en/phrases/meta-analysis-prisma-heterogeneity/"
       ]
     }
   ],
