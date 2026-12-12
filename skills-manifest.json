@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "name": "jikeyan-agent-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "generated_at": "2026-12-12",
   "license": "MIT",
   "homepage": "https://global.jikeyan.cn/en/",
@@ -31,7 +31,10 @@
       "search_oa_medical_journals",
       "get_2027_holiday_shift_calendar",
       "lookup_clinical_glossary",
-      "design_clinical_study_protocol"
+      "design_clinical_study_protocol",
+      "run_meta_analysis",
+      "evaluate_diagnostic_accuracy",
+      "calculate_survival_km_logrank"
     ]
   },
   "datasets": {
@@ -92,75 +95,345 @@
     }
   },
   "verified_endpoints": [
-    { "url": "https://global.jikeyan.cn/.well-known/agent.json", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/.well-known/mcp.json", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/.well-known/openapi.json", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/llms.txt", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/llms-full.txt", "status": 200, "kind": "discovery", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/api/catalog/biostatistics.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/api/catalog/checklists.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/api/catalog/phrasebank.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/api/catalog/glossary.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/api/catalog/oa-journals.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
-    { "url": "https://global.jikeyan.cn/api/catalog/oa-journals-search.json", "status": 200, "kind": "catalog", "checked_at": "2026-12-12" },
-    { "url": "https://jikeyan.cn/api/catalog/biostatistics.json", "status": 200, "kind": "mirror", "checked_at": "2026-12-12" },
-    { "url": "https://jipaiban.junshian.cn/.well-known/agent.json", "status": 200, "kind": "shift", "checked_at": "2026-12-12" },
-    { "url": "https://jipaiban.junshian.cn/llms-full.txt", "status": 200, "kind": "shift", "checked_at": "2026-12-12" },
-    { "url": "https://jipaiban.junshian.cn/catalog/shift-templates.json", "status": 200, "kind": "shift", "checked_at": "2026-12-12" }
+    {
+      "url": "https://global.jikeyan.cn/.well-known/agent.json",
+      "status": 200,
+      "kind": "discovery",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/.well-known/mcp.json",
+      "status": 200,
+      "kind": "discovery",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/.well-known/openapi.json",
+      "status": 200,
+      "kind": "discovery",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/llms.txt",
+      "status": 200,
+      "kind": "discovery",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/llms-full.txt",
+      "status": 200,
+      "kind": "discovery",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+      "status": 200,
+      "kind": "catalog",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/api/catalog/checklists.json",
+      "status": 200,
+      "kind": "catalog",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/api/catalog/phrasebank.json",
+      "status": 200,
+      "kind": "catalog",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/api/catalog/glossary.json",
+      "status": 200,
+      "kind": "catalog",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/api/catalog/oa-journals.json",
+      "status": 200,
+      "kind": "catalog",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/api/catalog/oa-journals-search.json",
+      "status": 200,
+      "kind": "catalog",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/api/catalog/biostatistics.json",
+      "status": 200,
+      "kind": "mirror",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jipaiban.junshian.cn/.well-known/agent.json",
+      "status": 200,
+      "kind": "shift",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jipaiban.junshian.cn/llms-full.txt",
+      "status": 200,
+      "kind": "shift",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jipaiban.junshian.cn/catalog/shift-templates.json",
+      "status": 200,
+      "kind": "shift",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/tools/forest-plot-builder/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/tools/forest-plot-builder/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/tools/roc-auc-calculator/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/tools/roc-auc-calculator/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/tools/kaplan-meier-estimator/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://global.jikeyan.cn/en/tools/kaplan-meier-estimator/",
+      "status": 200,
+      "kind": "tool",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/stats/stard-diagnostic-accuracy/",
+      "status": 200,
+      "kind": "guide",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/phrases/meta-analysis-prisma-heterogeneity/",
+      "status": 200,
+      "kind": "phrase",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "url": "https://jikeyan.cn/calculators/survival-logrank/",
+      "status": 200,
+      "kind": "calculator",
+      "checked_at": "2026-12-12"
+    }
   ],
   "skills": [
     {
       "name": "clinical-biostatistics-selector",
       "path": "skills/clinical-biostatistics-selector",
       "description": "Statistical method selection, sample-size estimation and R/Python code guidance for clinical studies.",
-      "triggers": ["统计方法选型", "样本量估算", "sample size", "power calculation", "which statistical test"],
-      "tools": ["recommend_clinical_stat", "calculate_sample_size"],
-      "datasets": ["https://global.jikeyan.cn/api/catalog/biostatistics.json"],
-      "pages": ["https://global.jikeyan.cn/biostatistics/", "https://global.jikeyan.cn/calculators/"]
+      "triggers": [
+        "统计方法选型",
+        "样本量估算",
+        "sample size",
+        "power calculation",
+        "which statistical test"
+      ],
+      "tools": [
+        "recommend_clinical_stat",
+        "calculate_sample_size"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json"
+      ],
+      "pages": [
+        "https://global.jikeyan.cn/biostatistics/",
+        "https://global.jikeyan.cn/calculators/"
+      ]
     },
     {
       "name": "clinical-reporting-checklists",
       "path": "skills/clinical-reporting-checklists",
       "description": "Item-level CONSORT, STROBE, PRISMA, STARD, TRIPOD and CARE audit plus eight study-design protocol skeletons.",
-      "triggers": ["CONSORT 自查", "STROBE checklist", "PRISMA 2020", "投稿前自查", "reporting guideline"],
-      "tools": ["reporting_checklist", "design_clinical_study_protocol"],
-      "datasets": ["https://global.jikeyan.cn/api/catalog/checklists.json"],
-      "pages": ["https://global.jikeyan.cn/checklists/"]
+      "triggers": [
+        "CONSORT 自查",
+        "STROBE checklist",
+        "PRISMA 2020",
+        "投稿前自查",
+        "reporting guideline"
+      ],
+      "tools": [
+        "reporting_checklist",
+        "design_clinical_study_protocol"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/checklists.json"
+      ],
+      "pages": [
+        "https://global.jikeyan.cn/checklists/"
+      ]
     },
     {
       "name": "sci-medical-writing-phrasebank",
       "path": "skills/sci-medical-writing-phrasebank",
       "description": "128 bilingual IMRaD sentence patterns and 120 verified clinical biostatistics terms for SCI medical writing.",
-      "triggers": ["SCI 写作", "医学论文句型", "IMRaD", "cover letter", "response to reviewers", "术语核校"],
-      "tools": ["search_sci_phrasebank", "lookup_clinical_glossary"],
+      "triggers": [
+        "SCI 写作",
+        "医学论文句型",
+        "IMRaD",
+        "cover letter",
+        "response to reviewers",
+        "术语核校"
+      ],
+      "tools": [
+        "search_sci_phrasebank",
+        "lookup_clinical_glossary"
+      ],
       "datasets": [
         "https://global.jikeyan.cn/api/catalog/phrasebank.json",
         "https://global.jikeyan.cn/api/catalog/glossary.json"
       ],
-      "pages": ["https://global.jikeyan.cn/phrases/", "https://global.jikeyan.cn/glossary/"]
+      "pages": [
+        "https://global.jikeyan.cn/phrases/",
+        "https://global.jikeyan.cn/glossary/"
+      ]
     },
     {
       "name": "open-medical-journal-finder",
       "path": "skills/open-medical-journal-finder",
       "description": "Search 7,500 DOAJ and OpenAlex open-access biomedical journals, filter 1,582 no-APC records, route 41 disciplines.",
-      "triggers": ["选刊", "open access journal", "no APC", "免版面费期刊", "ISSN lookup", "DOI lookup"],
-      "tools": ["search_oa_medical_journals", "lookup_doi_pmid", "search_open_access"],
+      "triggers": [
+        "选刊",
+        "open access journal",
+        "no APC",
+        "免版面费期刊",
+        "ISSN lookup",
+        "DOI lookup"
+      ],
+      "tools": [
+        "search_oa_medical_journals",
+        "lookup_doi_pmid",
+        "search_open_access"
+      ],
       "datasets": [
         "https://global.jikeyan.cn/api/catalog/oa-journals-search.json",
         "https://global.jikeyan.cn/api/catalog/oa-journals.json"
       ],
-      "pages": ["https://global.jikeyan.cn/journals/", "https://global.jikeyan.cn/journals/subject/cardiology/"]
+      "pages": [
+        "https://global.jikeyan.cn/journals/",
+        "https://global.jikeyan.cn/journals/subject/cardiology/"
+      ]
     },
     {
       "name": "shift-work-ics-planner",
       "path": "skills/shift-work-ics-planner",
       "description": "Generate a personal shift roster from 21 global templates, overlay 2027 holidays for 12 countries and export .ics.",
-      "triggers": ["排班", "倒班日历", "三班倒", "夜班", "shift roster", "ics calendar"],
-      "tools": ["generate_shift_cycle", "get_2027_holiday_shift_calendar"],
-      "datasets": ["https://jipaiban.junshian.cn/catalog/shift-templates.json"],
+      "triggers": [
+        "排班",
+        "倒班日历",
+        "三班倒",
+        "夜班",
+        "shift roster",
+        "ics calendar"
+      ],
+      "tools": [
+        "generate_shift_cycle",
+        "get_2027_holiday_shift_calendar"
+      ],
+      "datasets": [
+        "https://jipaiban.junshian.cn/catalog/shift-templates.json"
+      ],
       "pages": [
         "https://jipaiban.junshian.cn/guides/",
         "https://jipaiban.junshian.cn/tools/shift-cycle-generator/"
+      ]
+    },
+    {
+      "name": "clinical-meta-analysis",
+      "path": "skills/clinical-meta-analysis",
+      "description": "Pool OR, RR, RD, MD, Hedges' g or HR across studies with fixed-effect, Mantel-Haenszel or DerSimonian-Laird models, Q/I²/τ², prediction intervals, Egger's test, sensitivity analysis and PRISMA reporting.",
+      "triggers": [
+        "Meta 分析",
+        "系统评价",
+        "森林图",
+        "异质性",
+        "Egger 检验",
+        "pooled effect size"
+      ],
+      "tools": [
+        "run_meta_analysis"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/tools/forest-plot-builder/",
+        "https://global.jikeyan.cn/en/tools/forest-plot-builder/",
+        "https://jikeyan.cn/phrases/meta-analysis-prisma-heterogeneity/"
+      ]
+    },
+    {
+      "name": "diagnostic-accuracy-and-dca",
+      "path": "skills/diagnostic-accuracy-and-dca",
+      "description": "Evaluate a diagnostic test or prediction model with exact 2×2 accuracy, Clopper-Pearson and Wilson intervals, DeLong paired ROC comparison, Vickers decision curves, Brier calibration and STARD/TRIPOD reporting.",
+      "triggers": [
+        "诊断准确性",
+        "灵敏度特异度",
+        "ROC AUC",
+        "DeLong 检验",
+        "决策曲线 DCA",
+        "校准曲线"
+      ],
+      "tools": [
+        "evaluate_diagnostic_accuracy"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/checklists.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/tools/roc-auc-calculator/",
+        "https://global.jikeyan.cn/en/tools/roc-auc-calculator/",
+        "https://jikeyan.cn/stats/stard-diagnostic-accuracy/"
+      ]
+    },
+    {
+      "name": "clinical-survival-analysis",
+      "path": "skills/clinical-survival-analysis",
+      "description": "Analyse time-to-event data with Kaplan-Meier Greenwood log-log intervals, the log-rank family, Cox proportional hazards and Harrell's C-index, RMST and delta-RMST.",
+      "triggers": [
+        "生存分析",
+        "Kaplan-Meier",
+        "log-rank",
+        "风险比 HR",
+        "Cox 回归",
+        "RMST"
+      ],
+      "tools": [
+        "calculate_survival_km_logrank"
+      ],
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/tools/kaplan-meier-estimator/",
+        "https://global.jikeyan.cn/en/tools/kaplan-meier-estimator/",
+        "https://jikeyan.cn/calculators/survival-logrank/"
       ]
     }
   ],

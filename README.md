@@ -1,6 +1,6 @@
 # jikeyan-agent-skills
 
-**5 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenClaw, Antigravity and friends.
+**8 open-source Agent Skills for clinical research and shift scheduling.** One line installs them into any agent that reads `SKILL.md` — Claude Code, Cursor, Codex, OpenClaw, Antigravity and friends. The v1.1.0 set adds meta-analysis, diagnostic accuracy with decision curves, and survival analysis on top of the original five skills.
 
 ```bash
 npx skills add 871922384/jikeyan-agent-skills
@@ -10,7 +10,7 @@ npx skills add 871922384/jikeyan-agent-skills
 
 | | |
 |---|---|
-| **Skills** | 5 |
+| **Skills** | 8 |
 | **Data records** | 49 statistical rules · 204 checklist items · 128 sentence patterns · 120 glossary terms · 7,500 journals · 21 shift templates · 141 holidays |
 | **Authentication** | none — no key, no account, no telemetry |
 | **Transport** | MCP over stdio, or a plain `GET` to static JSON |
@@ -24,7 +24,7 @@ npx skills add 871922384/jikeyan-agent-skills
 
 一套面向临床科研与排班场景的开源 Agent Skills。每个技能都是一个标准目录，内含 `SKILL.md`（YAML frontmatter + 触发条件 + 工作流 + 引用规范 + 合规边界），Agent 读到就会用。
 
-底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，12 个只读工具，零鉴权）和**零鉴权公开 JSON 目录**（一次 `GET` 即可，无需注册）。
+底层是两套东西：**`jikeyan-research-mcp`**（stdio MCP 服务，15 个只读工具，零鉴权，v1.3.0）和**零鉴权公开 JSON 目录**（一次 `GET` 即可，无需注册）。新增的三个统计技能另有零依赖 Python CLI 兜底。
 
 ### 安装
 
@@ -49,7 +49,7 @@ cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
 
 各版本目录名略有差异（常见为 `~/.cursor/skills`、`~/.codex/skills`、`~/.openclaw/skills`，或工作区内的 `.agent/skills`）。以你的 agent 文档给出的路径为准；也可以直接把 `skills/` 软链进去。
 
-### 5 个技能
+### 8 个技能
 
 | 技能 | 解决什么 | 主要工具 |
 |---|---|---|
@@ -58,6 +58,9 @@ cp -R jikeyan-agent-skills/skills/* <你的 agent 的 skills 目录>/
 | [`sci-medical-writing-phrasebank`](skills/sci-medical-writing-phrasebank/SKILL.md) | 128 条中英双语 IMRaD 句型 + 120 条统计术语核校（定义/公式/审稿坑） | `search_sci_phrasebank` · `lookup_clinical_glossary` |
 | [`open-medical-journal-finder`](skills/open-medical-journal-finder/SKILL.md) | 7,500 本 DOAJ+OpenAlex OA 期刊检索、1,582 本免 APC 筛选、41 学科路由 | `search_oa_medical_journals` · `lookup_doi_pmid` · `search_open_access` |
 | [`shift-work-ics-planner`](skills/shift-work-ics-planner/SKILL.md) | 21 套班制 × 12 国 2027 节假日 → `.ics`；24 类倒班职业指南 | `generate_shift_cycle` · `get_2027_holiday_shift_calendar` |
+| [`clinical-meta-analysis`](skills/clinical-meta-analysis/SKILL.md) | OR/RR/RD/MD/Hedges' g/HR 合并；DL/FE/MH；Q/I²/τ²、Egger、PRISMA | `run_meta_analysis` · `meta-analysis-calculator-cli` |
+| [`diagnostic-accuracy-and-dca`](skills/diagnostic-accuracy-and-dca/SKILL.md) | 2×2 Clopper-Pearson/Wilson CI、DeLong 配对 ROC、Vickers DCA、Brier 校准、STARD/TRIPOD | `evaluate_diagnostic_accuracy` · `diagnostic-test-accuracy-cli` |
+| [`clinical-survival-analysis`](skills/clinical-survival-analysis/SKILL.md) | KM Greenwood log-log CI、Log-Rank/Breslow/Tarone-Ware、Cox 与 Harrell's C、RMST/ΔRMST | `calculate_survival_km_logrank` · `survival-analysis-km-logrank-cli` |
 
 ### 接入 MCP（可选但推荐）
 
@@ -116,10 +119,20 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 
 | 仓库 | 作用 |
 |---|---|
-| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 12 个只读工具，`npx -y jikeyan-research-mcp` |
+| [`jikeyan-research-mcp`](https://github.com/871922384/jikeyan-research-mcp) | 15 个只读工具 + 8 数据集，`v1.3.0` |
 | [`open-biomedical-oa-journals`](https://github.com/871922384/open-biomedical-oa-journals) | 7,500 本 OA 期刊数据集 |
 | [`global-shift-calendars-2027-ics`](https://github.com/871922384/global-shift-calendars-2027-ics) | 12 国 2027 排班 `.ics` |
 | [`clinical-biostatistics-and-reporting-checklists`](https://github.com/871922384/clinical-biostatistics-and-reporting-checklists) | 生统规则与报告规范数据集 |
+| [`medical-sample-size-calculator`](https://github.com/871922384/medical-sample-size-calculator) | 15 个样本量公式的零依赖 Python 包与 CLI |
+| [`pubmed-doi-open-access-cli`](https://github.com/871922384/pubmed-doi-open-access-cli) | DOI/PMID/PMCID 互查、BibTeX/RIS 与合法 OA 检索 |
+| [`clinical-research-figure-templates`](https://github.com/871922384/clinical-research-figure-templates) | 12 类出版级图表模板（Python SVG / R / matplotlib） |
+| [`meta-analysis-calculator-cli`](https://github.com/871922384/meta-analysis-calculator-cli) | `meta-calc`：Meta 分析、森林图与漏斗图 |
+| [`diagnostic-test-accuracy-cli`](https://github.com/871922384/diagnostic-test-accuracy-cli) | `dta-calc`：2×2 准确性、DeLong ROC、DCA、校准 |
+| [`survival-analysis-km-logrank-cli`](https://github.com/871922384/survival-analysis-km-logrank-cli) | `surv-calc`：KM、log-rank、Cox、C-index、RMST |
+| [`awesome-free-clinical-research-tools`](https://github.com/871922384/awesome-free-clinical-research-tools) | 临床科研免费工具注解目录 |
+| [`awesome-shift-work-schedules-and-ics-templates`](https://github.com/871922384/awesome-shift-work-schedules-and-ics-templates) | 倒班与 `.ics` 模板注解目录 |
+| [`clinical-research-and-shift-templates`](https://github.com/871922384/clinical-research-and-shift-templates) | 科研与倒班可下载模板汇总 |
+| [`871922384`](https://github.com/871922384/871922384) | GitHub Profile 总控页，汇总全部生态仓与线上站点 |
 
 ---
 
@@ -127,9 +140,9 @@ python3 scripts/query_public_catalog.py shift --template four_crews_three_shifts
 
 ### What this is
 
-Five standard Agent Skill directories. Each one ships a `SKILL.md` with YAML frontmatter, explicit trigger conditions, an MCP-first workflow with a zero-auth JSON fallback, a citation contract, and compliance boundaries.
+Eight standard Agent Skill directories. Each one ships a `SKILL.md` with YAML frontmatter, explicit trigger conditions, an MCP-first workflow with a zero-auth JSON fallback, a citation contract, and compliance boundaries.
 
-Under the hood: **`jikeyan-research-mcp`** (12 read-only tools over stdio) and **static public JSON catalogs** (one `GET`, no signup).
+Under the hood: **`jikeyan-research-mcp`** (15 read-only tools over stdio, v1.3.0) and **static public JSON catalogs** (one `GET`, no signup). The three new statistics skills also ship zero-dependency Python CLIs as a fallback.
 
 ### Install
 
@@ -153,7 +166,7 @@ cp -R jikeyan-agent-skills/skills/* <your agent skills directory>/
 
 Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.openclaw/skills`, or a workspace `.agent/skills`). Use whatever your agent documents, or symlink `skills/` in.
 
-### The five skills
+### The eight skills
 
 | Skill | What it does | Primary tools |
 |---|---|---|
@@ -162,16 +175,19 @@ Directory names differ by version (`~/.cursor/skills`, `~/.codex/skills`, `~/.op
 | `sci-medical-writing-phrasebank` | 128 bilingual IMRaD patterns and 120 biostatistics terms with definitions, formulas and reviewer pitfalls | `search_sci_phrasebank` · `lookup_clinical_glossary` |
 | `open-medical-journal-finder` | 7,500 DOAJ + OpenAlex OA journals, 1,582 no-APC records, 41 discipline routes | `search_oa_medical_journals` · `lookup_doi_pmid` · `search_open_access` |
 | `shift-work-ics-planner` | 21 shift cycles × 2027 holidays in 12 countries → `.ics`; 24 role guides | `generate_shift_cycle` · `get_2027_holiday_shift_calendar` |
+| `clinical-meta-analysis` | Pool OR/RR/RD/MD/Hedges' g/HR with FE/DL/MH, Q/I²/τ², Egger and PRISMA | `run_meta_analysis` · `meta-analysis-calculator-cli` |
+| `diagnostic-accuracy-and-dca` | 2×2 Clopper-Pearson/Wilson CIs, DeLong paired ROC, Vickers DCA, Brier calibration, STARD/TRIPOD | `evaluate_diagnostic_accuracy` · `diagnostic-test-accuracy-cli` |
+| `clinical-survival-analysis` | KM Greenwood log-log CIs, log-rank/Breslow/Tarone-Ware, Cox with Harrell's C, RMST/ΔRMST | `calculate_survival_km_logrank` · `survival-analysis-km-logrank-cli` |
 
 ### Capability matrix
 
-| | Biostat | Checklists | Writing | Journals | Shifts |
-|---|---|---|---|---|---|
-| Needs network | optional | optional | optional | optional | optional |
-| Needs API key | no | no | no | no | no |
-| Deterministic dataset | yes | yes | yes | yes | yes |
-| Produces files | code blocks | checklists | sentence drafts | shortlist tables | `.ics` |
-| Handles user data | no | no | no | no | no |
+| | Biostat | Checklists | Writing | Journals | Shifts | Meta | Dx / DCA | Survival |
+|---|---|---|---|---|---|---|---|---|
+| Needs network | optional | optional | optional | optional | optional | optional | optional | optional |
+| Needs API key | no | no | no | no | no | no | no | no |
+| Deterministic dataset | yes | yes | yes | yes | yes | yes | yes | yes |
+| Produces files | code blocks | checklists | sentence drafts | shortlist tables | `.ics` | forest plot | ROC / DCA | KM curve |
+| Handles user data | no | no | no | no | no | no | no | no |
 
 ### MCP configuration
 
@@ -201,7 +217,7 @@ Standard library only. Same static JSON, useful as a connectivity and schema pro
 
 ### Discoverability keywords
 
-`agent skills` · `clinical biostatistics` · `sample size` · `CONSORT` · `STROBE` · `PRISMA` · `STARD` · `TRIPOD` · `CARE` · `SCI writing` · `IMRaD` · `open access journals` · `no APC` · `shift roster` · `ics calendar`
+`agent skills` · `clinical biostatistics` · `sample size` · `CONSORT` · `STROBE` · `PRISMA` · `STARD` · `TRIPOD` · `CARE` · `SCI writing` · `IMRaD` · `open access journals` · `no APC` · `shift roster` · `ics calendar` · `meta-analysis` · `forest plot` · `diagnostic accuracy` · `DeLong` · `decision curve` · `survival analysis` · `Kaplan-Meier` · `Cox regression` · `RMST`
 临床统计 · 样本量 · 报告规范 · 医学论文写作 · 开放获取期刊 · 倒班日历
 臨床統計 · サンプルサイズ · 医学論文 · オープンアクセス · シフト表
 bioestadística clínica · tamaño de muestra · revistas de acceso abierto · planificación de turnos

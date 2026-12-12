@@ -1,7 +1,7 @@
 {
   "name": "jikeyan-agent-skills",
-  "version": "1.0.0",
-  "description": "Five open-source Agent Skills for clinical biostatistics, CONSORT/STROBE/PRISMA reporting checklists, bilingual SCI medical writing, 7,500 open-access medical journals, and 2027 shift-work .ics calendars.",
+  "version": "1.1.0",
+  "description": "Eight open-source Agent Skills for clinical biostatistics, CONSORT/STROBE/PRISMA reporting checklists, bilingual SCI medical writing, 7,500 open-access medical journals, 2027 shift-work .ics calendars, meta-analysis, diagnostic accuracy with decision curves, and Kaplan-Meier / Cox survival analysis.",
   "author": {
     "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
     "url": "https://global.jikeyan.cn"
@@ -19,13 +19,19 @@
     "prisma",
     "scientific-writing",
     "open-access",
-    "shift-work"
+    "shift-work",
+    "meta-analysis",
+    "diagnostic-accuracy",
+    "survival-analysis"
   ],
   "skills": [
     "./skills/clinical-biostatistics-selector",
     "./skills/clinical-reporting-checklists",
     "./skills/sci-medical-writing-phrasebank",
     "./skills/open-medical-journal-finder",
-    "./skills/shift-work-ics-planner"
+    "./skills/shift-work-ics-planner",
+    "./skills/clinical-meta-analysis",
+    "./skills/diagnostic-accuracy-and-dca",
+    "./skills/clinical-survival-analysis"
   ]
 }

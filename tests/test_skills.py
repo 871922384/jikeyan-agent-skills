@@ -39,6 +39,9 @@ SKILL_NAMES = [
     "sci-medical-writing-phrasebank",
     "open-medical-journal-finder",
     "shift-work-ics-planner",
+    "clinical-meta-analysis",
+    "diagnostic-accuracy-and-dca",
+    "clinical-survival-analysis",
 ]
 
 # Endpoints the release gate verified as HTTP 200 before publishing.
@@ -53,6 +56,15 @@ RELEASE_VERIFIED = [
     "https://global.jikeyan.cn/api/catalog/glossary.json",
     "https://global.jikeyan.cn/api/catalog/oa-journals-search.json",
     "https://jikeyan.cn/api/catalog/biostatistics.json",
+    "https://jikeyan.cn/tools/forest-plot-builder/",
+    "https://global.jikeyan.cn/en/tools/forest-plot-builder/",
+    "https://jikeyan.cn/tools/roc-auc-calculator/",
+    "https://global.jikeyan.cn/en/tools/roc-auc-calculator/",
+    "https://jikeyan.cn/tools/kaplan-meier-estimator/",
+    "https://global.jikeyan.cn/en/tools/kaplan-meier-estimator/",
+    "https://jikeyan.cn/stats/stard-diagnostic-accuracy/",
+    "https://jikeyan.cn/phrases/meta-analysis-prisma-heterogeneity/",
+    "https://jikeyan.cn/calculators/survival-logrank/",
     "https://jipaiban.junshian.cn/.well-known/agent.json",
     "https://jipaiban.junshian.cn/llms-full.txt",
     "https://jipaiban.junshian.cn/catalog/shift-templates.json",
@@ -80,6 +92,12 @@ URL_ALLOWLIST = [
         r"|biostatistics/[A-Za-z0-9-]+/"
         r"|phrases/"
         r"|phrases/[a-z0-9-]+/"
+        r"|tools/[a-z0-9-]+/"
+        r"|stats/[a-z0-9-]+/"
+        r"|en/tools/[a-z0-9-]+/"
+        r"|en/stats/[a-z0-9-]+/"
+        r"|en/phrases/[a-z0-9-]+/"
+        r"|en/calculators/[a-z0-9-]+/"
         r")"
     ),
     re.compile(
@@ -87,6 +105,11 @@ URL_ALLOWLIST = [
         r"\.well-known/(?:agent|mcp|openapi)\.json"
         r"|api/catalog/[a-z-]+\.json"
         r"|llms(?:-full)?\.txt"
+        r"|tools/[a-z0-9-]+/"
+        r"|stats/[a-z0-9-]+/"
+        r"|phrases/[a-z0-9-]+/"
+        r"|calculators/[a-z0-9-]+/"
+        r"|glossary/[a-z0-9-]+/"
         r")"
     ),
     re.compile(
@@ -109,6 +132,16 @@ URL_ALLOWLIST = [
         r"|open-biomedical-oa-journals"
         r"|global-shift-calendars-2027-ics"
         r"|clinical-biostatistics-and-reporting-checklists"
+        r"|meta-analysis-calculator-cli"
+        r"|diagnostic-test-accuracy-cli"
+        r"|survival-analysis-km-logrank-cli"
+        r"|medical-sample-size-calculator"
+        r"|pubmed-doi-open-access-cli"
+        r"|clinical-research-figure-templates"
+        r"|awesome-free-clinical-research-tools"
+        r"|awesome-shift-work-schedules-and-ics-templates"
+        r"|clinical-research-and-shift-templates"
+        r"|871922384"
         r")(?:\.git)?/?"
     ),
 ]
@@ -158,7 +191,7 @@ def strip_trailing(url: str) -> str:
 
 
 class TestSkillFiles(unittest.TestCase):
-    def test_all_five_skills_exist(self):
+    def test_all_eight_skills_exist(self):
         for name in SKILL_NAMES:
             with self.subTest(skill=name):
                 path = ROOT / "skills" / name / "SKILL.md"
@@ -226,6 +259,9 @@ class TestSkillFiles(unittest.TestCase):
                 "search_open_access",
             ],
             "shift-work-ics-planner": ["generate_shift_cycle", "get_2027_holiday_shift_calendar"],
+            "clinical-meta-analysis": ["run_meta_analysis", "meta-analysis-calculator-cli"],
+            "diagnostic-accuracy-and-dca": ["evaluate_diagnostic_accuracy", "diagnostic-test-accuracy-cli"],
+            "clinical-survival-analysis": ["calculate_survival_km_logrank", "survival-analysis-km-logrank-cli"],
         }
         for name, tools in expected.items():
             body = read(ROOT / "skills" / name / "SKILL.md")
@@ -245,8 +281,8 @@ class TestManifests(unittest.TestCase):
 
     def test_plugin_manifest(self):
         self.assertEqual(self.plugin["name"], "jikeyan-agent-skills")
-        self.assertEqual(self.plugin["version"], "1.0.0")
-        self.assertEqual(len(self.plugin["skills"]), 5)
+        self.assertEqual(self.plugin["version"], "1.1.0")
+        self.assertEqual(len(self.plugin["skills"]), 8)
         for rel in self.plugin["skills"]:
             path = (ROOT / rel).resolve()
             self.assertTrue(path.is_dir(), f"missing skill dir {rel}")
@@ -261,12 +297,12 @@ class TestManifests(unittest.TestCase):
         source = (ROOT / plugin["source"]).resolve()
         self.assertTrue(source.is_dir())
         self.assertTrue((source / ".claude-plugin" / "plugin.json").is_file())
-        self.assertEqual(len(plugin["skills"]), 5)
+        self.assertEqual(len(plugin["skills"]), 8)
         for rel in plugin["skills"]:
             self.assertTrue((ROOT / rel / "SKILL.md").is_file(), f"missing SKILL.md in {rel}")
 
-    def test_manifest_registers_five_skills(self):
-        self.assertEqual(len(self.manifest["skills"]), 5)
+    def test_manifest_registers_eight_skills(self):
+        self.assertEqual(len(self.manifest["skills"]), 8)
         names = [s["name"] for s in self.manifest["skills"]]
         self.assertEqual(names, SKILL_NAMES)
         for entry in self.manifest["skills"]:
@@ -299,7 +335,7 @@ class TestManifests(unittest.TestCase):
         self.assertEqual(mcp["api_keys"], "none")
         self.assertEqual(mcp["transport"], "stdio")
         self.assertIn("npx", mcp["install"])
-        self.assertEqual(len(mcp["tools"]), 12)
+        self.assertEqual(len(mcp["tools"]), 15)
 
     def test_compliance_block_lists_exclusions(self):
         excluded = self.manifest["compliance"]["excluded"]
@@ -355,6 +391,12 @@ class TestUrls(unittest.TestCase):
             "open-biomedical-oa-journals",
             "global-shift-calendars-2027-ics",
             "clinical-biostatistics-and-reporting-checklists",
+            "medical-sample-size-calculator",
+            "pubmed-doi-open-access-cli",
+            "clinical-research-figure-templates",
+            "meta-analysis-calculator-cli",
+            "diagnostic-test-accuracy-cli",
+            "survival-analysis-km-logrank-cli",
         ):
             self.assertIn(f"https://github.com/871922384/{repo}", readme)
         for skill in SKILL_NAMES:
