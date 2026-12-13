@@ -8,7 +8,7 @@ Everything here is offline by default. Set JK_LIVE=1 to additionally re-check th
 public endpoints over the network (the release gate ran with JK_LIVE=1).
 
 Covered:
-  * five SKILL.md files exist, carry YAML frontmatter, and the name matches the directory
+  * every SKILL.md exists, carries YAML frontmatter, and its name matches the directory
   * descriptions are substantive and within spec length
   * every skill documents triggers, an MCP-first step, a JSON fallback, citations and boundaries
   * the three manifests are valid JSON and every referenced path exists
@@ -54,6 +54,12 @@ SKILL_NAMES = [
     "pubmed-clinical-queries",
     "prisma-2020-systematic-review",
     "jikeyan-open-research-api",
+    "clinical-prediction-calibration-dca",
+    "clinical-longitudinal-lmm-cluster-rct",
+    "clinical-dose-response-curves",
+    "clinical-parametric-survival-aft",
+    "clinical-quasi-experimental-its-did",
+    "clinical-nonparametric-exact-tests",
 ]
 
 # Endpoints the release gate verified as HTTP 200 before publishing.
@@ -229,6 +235,12 @@ URL_ALLOWLIST = [
         r"|pubmed-mesh-clinical-queries-cli"
         r"|medical-systematic-review-prisma-cli"
         r"|clinical-study-protocol-generator-cli"
+        r"|clinical-prediction-model-calibration-cli"
+        r"|clinical-longitudinal-lmm-cli"
+        r"|clinical-dose-response-curves-cli"
+        r"|clinical-parametric-survival-aft-cli"
+        r"|clinical-quasi-experimental-its-did-cli"
+        r"|clinical-nonparametric-exact-tests-cli"
         r"|871922384"
         r")(?:\.git)?/?"
     ),
@@ -279,7 +291,7 @@ def strip_trailing(url: str) -> str:
 
 
 class TestSkillFiles(unittest.TestCase):
-    def test_all_twenty_skills_exist(self):
+    def test_all_twenty_six_skills_exist(self):
         for name in SKILL_NAMES:
             with self.subTest(skill=name):
                 path = ROOT / "skills" / name / "SKILL.md"
@@ -387,6 +399,27 @@ class TestSkillFiles(unittest.TestCase):
                 "jikeyan-open-api-sdk",
                 "clinical-biostatistics-r-templates",
             ],
+            "clinical-prediction-calibration-dca": [
+                "evaluate_model_calibration",
+                "clinical-predcal",
+            ],
+            "clinical-longitudinal-lmm-cluster-rct": [
+                "calculate_cluster_rct_icc",
+                "clinical-lmm",
+            ],
+            "clinical-dose-response-curves": ["clinical-dr"],
+            "clinical-parametric-survival-aft": [
+                "calculate_survival_km_logrank",
+                "clinical-aft",
+            ],
+            "clinical-quasi-experimental-its-did": [
+                "run_interrupted_time_series",
+                "clinical-its-did",
+            ],
+            "clinical-nonparametric-exact-tests": [
+                "run_nonparametric_clinical_test",
+                "clinical-nonparam",
+            ],
         }
         for name, tools in expected.items():
             body = read(ROOT / "skills" / name / "SKILL.md")
@@ -406,8 +439,8 @@ class TestManifests(unittest.TestCase):
 
     def test_plugin_manifest(self):
         self.assertEqual(self.plugin["name"], "jikeyan-agent-skills")
-        self.assertEqual(self.plugin["version"], "1.6.0")
-        self.assertEqual(len(self.plugin["skills"]), 20)
+        self.assertEqual(self.plugin["version"], "1.7.0")
+        self.assertEqual(len(self.plugin["skills"]), 26)
         for rel in self.plugin["skills"]:
             path = (ROOT / rel).resolve()
             self.assertTrue(path.is_dir(), f"missing skill dir {rel}")
@@ -422,12 +455,12 @@ class TestManifests(unittest.TestCase):
         source = (ROOT / plugin["source"]).resolve()
         self.assertTrue(source.is_dir())
         self.assertTrue((source / ".claude-plugin" / "plugin.json").is_file())
-        self.assertEqual(len(plugin["skills"]), 20)
+        self.assertEqual(len(plugin["skills"]), 26)
         for rel in plugin["skills"]:
             self.assertTrue((ROOT / rel / "SKILL.md").is_file(), f"missing SKILL.md in {rel}")
 
-    def test_manifest_registers_twenty_skills(self):
-        self.assertEqual(len(self.manifest["skills"]), 20)
+    def test_manifest_registers_twenty_six_skills(self):
+        self.assertEqual(len(self.manifest["skills"]), 26)
         names = [s["name"] for s in self.manifest["skills"]]
         self.assertEqual(names, SKILL_NAMES)
         for entry in self.manifest["skills"]:
@@ -438,7 +471,7 @@ class TestManifests(unittest.TestCase):
                 self.assertEqual(meta["name"], entry["name"])
                 self.assertTrue(entry["description"])
                 self.assertGreaterEqual(len(entry["triggers"]), 3)
-                self.assertGreaterEqual(len(entry["tools"]), 1)
+                self.assertTrue(entry["tools"] or entry.get("cli"), "skill needs an MCP tool or CLI")
                 for tool in entry["tools"]:
                     self.assertIn(tool, self.manifest["mcp"]["tools"])
                 for url in entry["datasets"] + entry["pages"]:
@@ -460,7 +493,7 @@ class TestManifests(unittest.TestCase):
         self.assertEqual(mcp["api_keys"], "none")
         self.assertEqual(mcp["transport"], "stdio")
         self.assertIn("npx", mcp["install"])
-        self.assertEqual(len(mcp["tools"]), 27)
+        self.assertEqual(len(mcp["tools"]), 31)
 
     def test_compliance_block_lists_exclusions(self):
         excluded = self.manifest["compliance"]["excluded"]
@@ -541,6 +574,12 @@ class TestUrls(unittest.TestCase):
             "clinical-study-protocol-generator-cli",
             "pubmed-mesh-clinical-queries-cli",
             "medical-systematic-review-prisma-cli",
+            "clinical-prediction-model-calibration-cli",
+            "clinical-longitudinal-lmm-cli",
+            "clinical-dose-response-curves-cli",
+            "clinical-parametric-survival-aft-cli",
+            "clinical-quasi-experimental-its-did-cli",
+            "clinical-nonparametric-exact-tests-cli",
         ):
             self.assertIn(f"https://github.com/871922384/{repo}", readme)
         for skill in SKILL_NAMES:

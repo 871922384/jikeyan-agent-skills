@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "name": "jikeyan-agent-skills",
-  "version": "1.6.0",
-  "generated_at": "2026-12-12",
+  "version": "1.7.0",
+  "generated_at": "2026-12-13",
   "license": "MIT",
   "homepage": "https://global.jikeyan.cn/en/",
   "repository": "https://github.com/871922384/jikeyan-agent-skills",
@@ -46,7 +46,11 @@
       "analyze_competing_risks_cif",
       "run_network_meta_analysis",
       "build_pubmed_clinical_query",
-      "generate_prisma_2020_flow"
+      "generate_prisma_2020_flow",
+      "evaluate_model_calibration",
+      "calculate_cluster_rct_icc",
+      "run_interrupted_time_series",
+      "run_nonparametric_clinical_test"
     ]
   },
   "datasets": {
@@ -1145,6 +1149,168 @@
         "https://global.jikeyan.cn/en/oa-papers/",
         "https://global.jikeyan.cn/en/oa-directory/",
         "https://global.jikeyan.cn/en/mesh/"
+      ]
+    },
+    {
+      "name": "clinical-prediction-calibration-dca",
+      "path": "skills/clinical-prediction-calibration-dca",
+      "description": "Binary prediction-model validation: CITL, Cox calibration slope, O/E, Brier/IPA, ICI, Hosmer-Lemeshow, DeLong AUC, Vickers DCA and Pencina NRI/IDI.",
+      "triggers": [
+        "预测模型校准",
+        "校准曲线",
+        "决策曲线分析",
+        "NRI",
+        "IDI",
+        "Brier score",
+        "net benefit",
+        "DeLong AUC"
+      ],
+      "tools": [
+        "evaluate_model_calibration"
+      ],
+      "cli": "clinical-predcal",
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/tools/roc-auc-calculator/",
+        "https://jikeyan.cn/stats/stard-diagnostic-accuracy/",
+        "https://global.jikeyan.cn/checklists/"
+      ]
+    },
+    {
+      "name": "clinical-longitudinal-lmm-cluster-rct",
+      "path": "skills/clinical-longitudinal-lmm-cluster-rct",
+      "description": "Random-intercept LMM by ML/REML, ICC(1) with Searle n0 and exact CI, DEFF and Eldridge unequal-cluster design effect, cluster-RCT power and RM-ANOVA with GG/HF corrections.",
+      "triggers": [
+        "纵向数据",
+        "混合效应模型",
+        "ICC",
+        "整群随机试验",
+        "设计效应",
+        "cluster RCT",
+        "LMM",
+        "球形检验"
+      ],
+      "tools": [
+        "calculate_cluster_rct_icc"
+      ],
+      "cli": "clinical-lmm",
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/stats/linear-regression/",
+        "https://jikeyan.cn/stats/consort-rct-reporting/",
+        "https://global.jikeyan.cn/calculators/"
+      ]
+    },
+    {
+      "name": "clinical-dose-response-curves",
+      "path": "skills/clinical-dose-response-curves",
+      "description": "Preclinical dose-response fitting: 4PL/Hill, asymmetric 5PL, probit/logit ED50 with Fieller intervals, Michaelis-Menten kinetics and Bliss/HSA/Loewe synergy.",
+      "triggers": [
+        "剂量反应曲线",
+        "4PL",
+        "5PL",
+        "EC50",
+        "IC50",
+        "ED50",
+        "Fieller 区间",
+        "药物协同"
+      ],
+      "tools": [],
+      "cli": "clinical-dr",
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/stats/logistic-regression/",
+        "https://global.jikeyan.cn/biostatistics/"
+      ]
+    },
+    {
+      "name": "clinical-parametric-survival-aft",
+      "path": "skills/clinical-parametric-survival-aft",
+      "description": "Parametric survival and AFT models across Weibull, exponential, log-normal, log-logistic and Gompertz, with AIC/BIC selection, RMST and HTA extrapolation.",
+      "triggers": [
+        "参数生存分析",
+        "AFT",
+        "Weibull",
+        "生存外推",
+        "RMST",
+        "时间比",
+        "Gompertz",
+        "HTA survival"
+      ],
+      "tools": [
+        "calculate_survival_km_logrank"
+      ],
+      "cli": "clinical-aft",
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/calculators/survival-logrank/",
+        "https://jikeyan.cn/stats/competing-risks-analysis/"
+      ]
+    },
+    {
+      "name": "clinical-quasi-experimental-its-did",
+      "path": "skills/clinical-quasi-experimental-its-did",
+      "description": "Interrupted time series with OLS/Newey-West HAC/AR(1) GLS, controlled ITS, TWFE difference-in-differences with CR1 errors, and event-study parallel-trend diagnostics.",
+      "triggers": [
+        "中断时间序列",
+        "ITS",
+        "双重差分",
+        "DiD",
+        "平行趋势",
+        "事件研究",
+        "Newey-West",
+        "政策评估"
+      ],
+      "tools": [
+        "run_interrupted_time_series"
+      ],
+      "cli": "clinical-its-did",
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/stats/linear-regression/",
+        "https://jikeyan.cn/stats/propensity-score-matching/"
+      ]
+    },
+    {
+      "name": "clinical-nonparametric-exact-tests",
+      "path": "skills/clinical-nonparametric-exact-tests",
+      "description": "Mann-Whitney with Hodges-Lehmann CI and Cliff's delta, paired Wilcoxon, Kruskal-Wallis with Dunn, Friedman, Fisher 2x2/RxC, Cochran-Armitage and Cochran's Q.",
+      "triggers": [
+        "非参数检验",
+        "秩和检验",
+        "Mann-Whitney",
+        "Wilcoxon",
+        "Kruskal-Wallis",
+        "Friedman",
+        "Fisher 精确检验",
+        "Cochran-Armitage"
+      ],
+      "tools": [
+        "run_nonparametric_clinical_test"
+      ],
+      "cli": "clinical-nonparam",
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/biostatistics.json",
+        "https://global.jikeyan.cn/api/catalog/glossary.json"
+      ],
+      "pages": [
+        "https://jikeyan.cn/stats/cohens-kappa-icc/",
+        "https://jikeyan.cn/stats/bland-altman-agreement/"
       ]
     }
   ],

@@ -5,15 +5,15 @@
     "url": "https://global.jikeyan.cn"
   },
   "metadata": {
-    "description": "Clinical research and shift-scheduling skills backed by zero-authentication public JSON catalogs and the jikeyan-research-mcp server (27 tools).",
-    "version": "1.6.0"
+    "description": "Clinical research and shift-scheduling skills backed by zero-authentication public JSON catalogs and the jikeyan-research-mcp server (31 tools).",
+    "version": "1.7.0"
   },
   "plugins": [
     {
       "name": "jikeyan-agent-skills",
       "source": "./",
-      "description": "20 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 and Table 2 generation, propensity-score / IPTW covariate balance, reproducible RCT randomization, agreement / reliability, GRADE summary-of-findings, Rubin's Rules, multiple testing with group-sequential boundaries, competing-risks CIF, network meta-analysis, PubMed / Europe PMC clinical queries with PRISMA-S, PRISMA 2020 flow and RoB 2, and the zero-auth open research REST API.",
-      "version": "1.5.0",
+      "description": "26 skills for clinical biostatistics, 204 reporting-checklist items, 128 bilingual SCI writing patterns, 7,500 open-access journals, 2027 shift .ics calendars, meta-analysis, diagnostic accuracy with decision curves, survival analysis, publication-ready Table 1 and Table 2 generation, propensity-score / IPTW covariate balance, reproducible RCT randomization, agreement / reliability, GRADE summary-of-findings, Rubin's Rules, multiple testing with group-sequential boundaries, competing-risks CIF, network meta-analysis, PubMed / Europe PMC clinical queries with PRISMA-S, PRISMA 2020 flow and RoB 2, the zero-auth open research REST API, prediction-model calibration with DCA and NRI/IDI, longitudinal LMM and cluster-RCT design, dose-response curve fitting, parametric survival / AFT extrapolation, interrupted time series and difference-in-differences, and nonparametric exact tests.",
+      "version": "1.7.0",
       "author": {
         "name": "JiYan Research (绵阳市君时安医疗科技有限公司)",
         "url": "https://global.jikeyan.cn"
@@ -54,7 +54,30 @@
         "network-meta-analysis",
         "p-score",
         "node-splitting",
-        "league-table"
+        "league-table",
+        "prediction-calibration",
+        "calibration",
+        "decision-curve",
+        "net-benefit",
+        "nri",
+        "idi",
+        "brier-score",
+        "lmm",
+        "longitudinal",
+        "cluster-rct",
+        "dose-response",
+        "ec50",
+        "aft",
+        "weibull",
+        "parametric-survival",
+        "rmst",
+        "interrupted-time-series",
+        "difference-in-differences",
+        "event-study",
+        "nonparametric",
+        "mann-whitney",
+        "wilcoxon",
+        "fisher-exact"
       ],
       "skills": [
         "./skills/clinical-biostatistics-selector",
@@ -76,7 +99,13 @@
         "./skills/clinical-network-meta-analysis",
         "./skills/pubmed-clinical-queries",
         "./skills/prisma-2020-systematic-review",
-        "./skills/jikeyan-open-research-api"
+        "./skills/jikeyan-open-research-api",
+        "./skills/clinical-prediction-calibration-dca",
+        "./skills/clinical-longitudinal-lmm-cluster-rct",
+        "./skills/clinical-dose-response-curves",
+        "./skills/clinical-parametric-survival-aft",
+        "./skills/clinical-quasi-experimental-its-did",
+        "./skills/clinical-nonparametric-exact-tests"
       ]
     }
   ]
