@@ -43,7 +43,7 @@ State the response scale (percent of control, raw absorbance, counts) and whethe
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.9.0 or newer is available, `recommend_clinical_stat` can confirm the endpoint type and `calculate_sample_size` can size the number of replicates or subjects. The server has no dedicated curve-fitting tool yet, so the numerical fit itself is done by the `clinical-dr` CLI in Step 2.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, `recommend_clinical_stat` can confirm the endpoint type and `calculate_sample_size` can size the number of replicates or subjects. The server has no dedicated curve-fitting tool yet, so the numerical fit itself is done by the `clinical-dr` CLI in Step 2.
 
 ```json
 {"name":"recommend_clinical_stat","arguments":{"outcome_type":"continuous","groups":5,"design":"independent"}}
@@ -102,7 +102,7 @@ Always return these blocks, in this order:
 ## Output and citation rules
 
 - State the model and units explicitly: `4PL Hill fit, response in % of control, EC50 in nM, asymptotic 95% t CI`.
-- Quote the tool or dataset version: `clinical-dr` and, when an MCP result is used, `jikeyan-research-mcp v1.9.0`.
+- Quote the tool or dataset version: `clinical-dr` and, when an MCP result is used, `jikeyan-research-mcp v2.1.0`.
 - Report a non-converged fit as non-converged; never present a fallback parameter as if it were estimated.
 - Link the human-readable page you used, e.g. <https://jikeyan.cn/stats/logistic-regression/>.
 - End every answer with this attribution line:

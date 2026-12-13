@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "name": "jikeyan-agent-skills",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "generated_at": "2026-12-13",
   "license": "MIT",
   "homepage": "https://global.jikeyan.cn/en/",
@@ -17,7 +17,7 @@
     "authentication": "none",
     "api_keys": "none",
     "telemetry": "none",
-    "install": "npx -y jikeyan-research-mcp",
+    "install": "npx -y github:871922384/jikeyan-research-mcp",
     "discovery": "https://global.jikeyan.cn/.well-known/mcp.json",
     "tools": [
       "recommend_clinical_stat",
@@ -50,8 +50,29 @@
       "evaluate_model_calibration",
       "calculate_cluster_rct_icc",
       "run_interrupted_time_series",
-      "run_nonparametric_clinical_test"
-    ]
+      "run_nonparametric_clinical_test",
+      "search_multi_source_literature",
+      "read_oa_paper_fulltext_slice",
+      "explore_citation_graph",
+      "verify_and_auto_cite",
+      "search_clinical_trials_gov",
+      "get_academic_byok_status"
+    ],
+    "version": "2.1.0",
+    "optional_byok": {
+      "default": "zero-auth — every one of the 37 tools works with no key",
+      "env_vars": [
+        "OPENALEX_API_KEY",
+        "OPENALEX_MAILTO",
+        "NCBI_API_KEY",
+        "NCBI_EMAIL",
+        "SEMANTIC_SCHOLAR_API_KEY",
+        "UNPAYWALL_EMAIL",
+        "CROSSREF_MAILTO"
+      ],
+      "scope": "local process environment only; key values are never logged, echoed or transmitted",
+      "diagnostic_tool": "get_academic_byok_status"
+    }
   },
   "datasets": {
     "biostatistics": {
@@ -1312,6 +1333,75 @@
         "https://jikeyan.cn/stats/cohens-kappa-icc/",
         "https://jikeyan.cn/stats/bland-altman-agreement/"
       ]
+    },
+    {
+      "name": "jikeyan-scholar-workbench-workflow",
+      "path": "skills/jikeyan-scholar-workbench-workflow",
+      "description": "Local-first zero-auth literature workflow: multi-source search (Europe PMC, OpenAlex, Crossref, ClinicalTrials.gov v2, optional Semantic Scholar/Unpaywall BYOK), legal OA JATS section reading, citation-graph exploration, zero-hallucination citation verification, and .jikeyan.json / ?save_doi= handoff to the Global Workbench.",
+      "triggers": [
+        "文献检索",
+        "多源检索",
+        "开放获取全文",
+        "引文核验",
+        "引文图谱",
+        "ClinicalTrials.gov",
+        "workbench",
+        ".jikeyan.json",
+        "save_doi"
+      ],
+      "tools": [
+        "search_multi_source_literature",
+        "read_oa_paper_fulltext_slice",
+        "explore_citation_graph",
+        "verify_and_auto_cite",
+        "search_clinical_trials_gov",
+        "get_academic_byok_status"
+      ],
+      "cli": "jikeyan-workbench",
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/oa-journals-search.json",
+        "https://global.jikeyan.cn/api/v1/openapi.json"
+      ],
+      "pages": [
+        "https://global.jikeyan.cn/en/workbench/",
+        "https://global.jikeyan.cn/en/oa-papers/",
+        "https://global.jikeyan.cn/en/oa-directory/",
+        "https://global.jikeyan.cn/en/mesh/"
+      ]
+    },
+    {
+      "name": "jikeyan-systematic-review-screening",
+      "path": "skills/jikeyan-systematic-review-screening",
+      "description": "Browser-local multi-database de-duplication and dual Title/Abstract screening, PRISMA 2020 four-rule count conservation with a vector flow diagram, Cochrane RoB 2 traffic-light and weighted summary, then meta-analysis with forest plot, heterogeneity, funnel plot, Egger regression and HKSJ intervals.",
+      "triggers": [
+        "系统综述筛选",
+        "文献去重",
+        "标题摘要筛选",
+        "PRISMA 2020",
+        "RoB 2",
+        "偏倚风险",
+        "森林图",
+        "漏斗图",
+        "Egger",
+        "HKSJ"
+      ],
+      "tools": [
+        "generate_prisma_2020_flow",
+        "build_pubmed_clinical_query",
+        "search_multi_source_literature",
+        "verify_and_auto_cite"
+      ],
+      "cli": "prisma-review",
+      "datasets": [
+        "https://global.jikeyan.cn/api/catalog/checklists.json"
+      ],
+      "pages": [
+        "https://global.jikeyan.cn/en/tools/screening-workbench/",
+        "https://global.jikeyan.cn/en/tools/prisma-2020-flow-diagram/",
+        "https://global.jikeyan.cn/en/tools/rob2-traffic-light/",
+        "https://global.jikeyan.cn/en/tools/forest-plot-builder/",
+        "https://global.jikeyan.cn/en/checklists/prisma/"
+      ]
     }
   ],
   "compliance": {
@@ -1327,5 +1417,20 @@
     ],
     "medical_device_status": "not a medical device, not clinical decision software",
     "data_policy": "read-only public catalogs; no upload of user data; no telemetry"
+  },
+  "workbench": {
+    "live_url": "https://global.jikeyan.cn/en/workbench/",
+    "storage": "local SQLite; no account, no upload, no telemetry",
+    "export_format": ".jikeyan.json (human-readable, lossless import)",
+    "handoff_query_params": [
+      "save_doi",
+      "save_title",
+      "save_year",
+      "save_journal",
+      "save_url",
+      "save_pmid",
+      "save_pmcid"
+    ],
+    "repository": "https://github.com/871922384/jikeyan-scholar-workbench"
   }
 }

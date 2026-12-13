@@ -37,7 +37,7 @@ Never fabricate an imputation, a standard error or a complete-data degrees-of-fr
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.6.0 or newer is available, call `pool_multiple_imputation_rubin`. It is read-only and needs no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `pool_multiple_imputation_rubin`. It is read-only and needs no key.
 
 ```json
 {"name":"pool_multiple_imputation_rubin","arguments":{"imputations":[{"estimate":1.20,"se":0.20},{"estimate":1.50,"se":0.2236},{"estimate":1.35,"se":0.2121},{"estimate":1.40,"se":0.2168},{"estimate":1.45,"se":0.2074}],"df_com":100,"alpha":0.05}}

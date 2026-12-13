@@ -38,7 +38,7 @@ Record how the propensity score was estimated, which estimand the weights target
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.4.0 or newer is available, call `evaluate_covariate_balance_psm`. It is read-only and needs no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `evaluate_covariate_balance_psm`. It is read-only and needs no key.
 
 ```json
 {"name":"evaluate_covariate_balance_psm","arguments":{"rows":[{"treatment":1,"age":40,"sex":1,"w":1},{"treatment":1,"age":55,"sex":0,"w":1},{"treatment":0,"age":30,"sex":1,"w":3},{"treatment":0,"age":60,"sex":0,"w":1}],"treatment_field":"treatment","covariates":["age","sex"],"weight_field":"w","smd_threshold":0.1}}

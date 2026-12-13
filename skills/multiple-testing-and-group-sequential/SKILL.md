@@ -42,7 +42,7 @@ Never invent a p-value, an information fraction or a pre-specified method. If th
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.6.0 or newer is available, call `adjust_multiple_testing_fdr`. It is read-only and needs no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `adjust_multiple_testing_fdr`. It is read-only and needs no key.
 
 ```json
 {"name":"adjust_multiple_testing_fdr","arguments":{"mode":"adjust","p_values":[0.01,0.04,0.03,0.005,0.2],"labels":["OS","PFS","ORR","AE","Subgroup"],"methods":["bonferroni","holm","hochberg","hommel","sidak","bh","by"],"alpha":0.05}}

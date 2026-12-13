@@ -39,7 +39,7 @@ Never invent a value, a group label or a p-value. If the user supplies only a pu
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.4.0 or newer is available, call `generate_clinical_table1`. It is read-only and needs no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `generate_clinical_table1`. It is read-only and needs no key.
 
 ```json
 {"name":"generate_clinical_table1","arguments":{"rows":[{"group":"A","age":30,"los_days":2,"sex":"F"},{"group":"A","age":38,"los_days":5,"sex":"M"},{"group":"B","age":40,"los_days":1,"sex":"M"},{"group":"B","age":48,"los_days":6,"sex":"M"}],"group_field":"group","continuous":["age"],"nonnormal":["los_days"],"categorical":["sex"],"include_smd":true,"format":"both"}}

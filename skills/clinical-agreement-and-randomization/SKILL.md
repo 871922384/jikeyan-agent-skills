@@ -38,7 +38,7 @@ Never invent a rating, a block, a digest or a confidence interval. For a real tr
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.5.0 or newer is available, call `generate_rct_randomization` and `evaluate_agreement_reliability`. Both are read-only and need no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `generate_rct_randomization` and `evaluate_agreement_reliability`. Both are read-only and need no key.
 
 ```json
 {"name":"generate_rct_randomization","arguments":{"method":"stratified","arms":["Treatment","Control"],"ratio":[1,1],"n":120,"block_sizes":[4,6],"strata":{"center":["C1","C2"],"risk":["low","high"]},"seed":20270101}}

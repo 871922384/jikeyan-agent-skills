@@ -35,7 +35,7 @@ Never invent a MeSH term, a date or a database. If a concept has no MeSH descrip
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.8.0 or newer is available, call `build_pubmed_clinical_query`. It is read-only and needs no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `build_pubmed_clinical_query`. It is read-only and needs no key.
 
 ```json
 {"name":"build_pubmed_clinical_query","arguments":{"mesh_term":"Sepsis","design":"randomized_trial","synonyms":["septicemia"],"intervention":"early goal-directed therapy","outcome":"mortality","scope":"narrow"}}
@@ -138,7 +138,7 @@ Source: 极科研 JiYan Research pubmed-clinical-queries v1.0.0 (MIT)
 https://global.jikeyan.cn/api/v1/openapi.json
 ```
 
-- Quote the tool version when an MCP result is used: `jikeyan-research-mcp v1.8.0, build_pubmed_clinical_query`.
+- Quote the tool version when an MCP result is used: `jikeyan-research-mcp v2.1.0, build_pubmed_clinical_query`.
 
 ## Compliance boundaries
 

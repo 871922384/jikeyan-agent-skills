@@ -33,7 +33,7 @@ Counts are served live by `GET /api/v1/health`. Read them from the response inst
 
 ## Step 1 — Prefer the MCP server
 
-If the task maps to one of the 27 read-only tools in `jikeyan-research-mcp` v1.8.0, call the tool instead of hand-rolling a request. The MCP server wraps the same data with validation and a stable schema.
+If the task maps to one of the 27 read-only tools in `jikeyan-research-mcp` v2.1.0, call the tool instead of hand-rolling a request. The MCP server wraps the same data with validation and a stable schema.
 
 ```json
 {"name":"search_open_access","arguments":{"query":"heart failure","limit":5}}

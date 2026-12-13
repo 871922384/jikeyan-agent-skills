@@ -37,7 +37,7 @@ Never invent an assumed risk, an effect estimate or a certainty rating. If the u
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.6.0 or newer is available, call `grade_evidence_sof`. It is read-only and needs no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `grade_evidence_sof`. It is read-only and needs no key.
 
 ```json
 {"name":"grade_evidence_sof","arguments":{"outcomes":[{"name":"All-cause mortality","study_design":"rct","measure":"OR","effect":0.72,"ci_low":0.58,"ci_high":0.89,"acr":0.15,"downgrades":{"risk_of_bias":1,"inconsistency":0,"indirectness":0,"imprecision":0,"publication_bias":0}}],"format":"both"}}

@@ -39,7 +39,7 @@ Every value is a non-negative integer. Never adjust a count to make an identity 
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.8.0 or newer is available, call `generate_prisma_2020_flow`. It is read-only and needs no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `generate_prisma_2020_flow`. It is read-only and needs no key.
 
 ```json
 {"name":"generate_prisma_2020_flow","arguments":{"records_databases":1240,"records_registers":36,"records_identified_total":1276,"duplicates_removed":318,"records_screened":958,"records_excluded":801,"reports_sought":157,"reports_not_retrieved":12,"reports_assessed":145,"reports_excluded":113,"studies_included":32}}
@@ -151,7 +151,7 @@ Source: 极科研 JiYan Research prisma-2020-systematic-review v1.0.0 (MIT)
 https://global.jikeyan.cn/en/checklists/prisma/
 ```
 
-- Quote the tool version when an MCP result is used: `jikeyan-research-mcp v1.8.0, generate_prisma_2020_flow`.
+- Quote the tool version when an MCP result is used: `jikeyan-research-mcp v2.1.0, generate_prisma_2020_flow`.
 
 ## Compliance boundaries
 

@@ -37,7 +37,7 @@ Never invent a coefficient, a confidence interval or a p-value. If the user supp
 
 ## Step 1 — Prefer the MCP server
 
-If `jikeyan-research-mcp` v1.5.0 or newer is available, call `run_clinical_regression`. It is read-only and needs no key.
+If `jikeyan-research-mcp` v2.1.0 or newer is available, call `run_clinical_regression`. It is read-only and needs no key.
 
 ```json
 {"name":"run_clinical_regression","arguments":{"model":"logistic","rows":[{"event":1,"age":64,"sex":1,"treatment":1},{"event":0,"age":52,"sex":0,"treatment":1},{"event":1,"age":70,"sex":1,"treatment":0},{"event":0,"age":48,"sex":0,"treatment":0},{"event":1,"age":66,"sex":1,"treatment":1},{"event":0,"age":55,"sex":0,"treatment":0}],"outcome":"event","predictors":["age","sex","treatment"],"format":"both"}}

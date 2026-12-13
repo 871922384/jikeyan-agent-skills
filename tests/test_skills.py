@@ -60,6 +60,8 @@ SKILL_NAMES = [
     "clinical-parametric-survival-aft",
     "clinical-quasi-experimental-its-did",
     "clinical-nonparametric-exact-tests",
+    "jikeyan-scholar-workbench-workflow",
+    "jikeyan-systematic-review-screening",
 ]
 
 # Endpoints the release gate verified as HTTP 200 before publishing.
@@ -172,6 +174,7 @@ URL_ALLOWLIST = [
         r"|phrases/[a-z0-9-]+/"
         r"|tools/[a-z0-9-]+/"
         r"|stats/[a-z0-9-]+/"
+        r"|en/workbench/(?:\?[^\s]*)?"
         r"|en/tools/[a-z0-9-]+/"
         r"|en/stats/[a-z0-9-]+/"
         r"|en/glossary/[a-z0-9-]+/"
@@ -241,6 +244,11 @@ URL_ALLOWLIST = [
         r"|clinical-parametric-survival-aft-cli"
         r"|clinical-quasi-experimental-its-did-cli"
         r"|clinical-nonparametric-exact-tests-cli"
+        r"|jikeyan-scholar-workbench"
+        r"|dsh-jikeyan-scholar"
+        r"|jikeyan-plugin-codex"
+        r"|dify-plugin-jikeyan-scholar"
+        r"|jikeyan-ide-extensions"
         r"|871922384"
         r")(?:\.git)?/?"
     ),
@@ -291,7 +299,7 @@ def strip_trailing(url: str) -> str:
 
 
 class TestSkillFiles(unittest.TestCase):
-    def test_all_twenty_six_skills_exist(self):
+    def test_all_twenty_eight_skills_exist(self):
         for name in SKILL_NAMES:
             with self.subTest(skill=name):
                 path = ROOT / "skills" / name / "SKILL.md"
@@ -420,6 +428,20 @@ class TestSkillFiles(unittest.TestCase):
                 "run_nonparametric_clinical_test",
                 "clinical-nonparam",
             ],
+            "jikeyan-scholar-workbench-workflow": [
+                "search_multi_source_literature",
+                "read_oa_paper_fulltext_slice",
+                "explore_citation_graph",
+                "verify_and_auto_cite",
+                "search_clinical_trials_gov",
+                "jikeyan-workbench",
+            ],
+            "jikeyan-systematic-review-screening": [
+                "generate_prisma_2020_flow",
+                "build_pubmed_clinical_query",
+                "prisma-review",
+                "meta-calc",
+            ],
         }
         for name, tools in expected.items():
             body = read(ROOT / "skills" / name / "SKILL.md")
@@ -439,8 +461,8 @@ class TestManifests(unittest.TestCase):
 
     def test_plugin_manifest(self):
         self.assertEqual(self.plugin["name"], "jikeyan-agent-skills")
-        self.assertEqual(self.plugin["version"], "1.7.0")
-        self.assertEqual(len(self.plugin["skills"]), 26)
+        self.assertEqual(self.plugin["version"], "1.8.0")
+        self.assertEqual(len(self.plugin["skills"]), 28)
         for rel in self.plugin["skills"]:
             path = (ROOT / rel).resolve()
             self.assertTrue(path.is_dir(), f"missing skill dir {rel}")
@@ -455,12 +477,12 @@ class TestManifests(unittest.TestCase):
         source = (ROOT / plugin["source"]).resolve()
         self.assertTrue(source.is_dir())
         self.assertTrue((source / ".claude-plugin" / "plugin.json").is_file())
-        self.assertEqual(len(plugin["skills"]), 26)
+        self.assertEqual(len(plugin["skills"]), 28)
         for rel in plugin["skills"]:
             self.assertTrue((ROOT / rel / "SKILL.md").is_file(), f"missing SKILL.md in {rel}")
 
-    def test_manifest_registers_twenty_six_skills(self):
-        self.assertEqual(len(self.manifest["skills"]), 26)
+    def test_manifest_registers_twenty_eight_skills(self):
+        self.assertEqual(len(self.manifest["skills"]), 28)
         names = [s["name"] for s in self.manifest["skills"]]
         self.assertEqual(names, SKILL_NAMES)
         for entry in self.manifest["skills"]:
@@ -493,7 +515,15 @@ class TestManifests(unittest.TestCase):
         self.assertEqual(mcp["api_keys"], "none")
         self.assertEqual(mcp["transport"], "stdio")
         self.assertIn("npx", mcp["install"])
-        self.assertEqual(len(mcp["tools"]), 31)
+        self.assertEqual(len(mcp["tools"]), 37)
+
+    def test_optional_byok_channels_are_declared(self):
+        byok = self.manifest["mcp"]["optional_byok"]
+        self.assertTrue(byok["default"].startswith("zero-auth"))
+        self.assertIn("SEMANTIC_SCHOLAR_API_KEY", byok["env_vars"])
+        self.assertIn("UNPAYWALL_EMAIL", byok["env_vars"])
+        self.assertNotIn("=", " ".join(byok["env_vars"]), "values must never be stored")
+        self.assertEqual(byok["diagnostic_tool"], "get_academic_byok_status")
 
     def test_compliance_block_lists_exclusions(self):
         excluded = self.manifest["compliance"]["excluded"]
@@ -550,6 +580,11 @@ class TestUrls(unittest.TestCase):
         self.assertIn("npx skills add 871922384/jikeyan-agent-skills", readme)
         for repo in (
             "jikeyan-research-mcp",
+            "jikeyan-scholar-workbench",
+            "dsh-jikeyan-scholar",
+            "jikeyan-plugin-codex",
+            "dify-plugin-jikeyan-scholar",
+            "jikeyan-ide-extensions",
             "open-biomedical-oa-journals",
             "global-shift-calendars-2027-ics",
             "clinical-biostatistics-and-reporting-checklists",
@@ -584,6 +619,15 @@ class TestUrls(unittest.TestCase):
             self.assertIn(f"https://github.com/871922384/{repo}", readme)
         for skill in SKILL_NAMES:
             self.assertIn(f"skills/{skill}/SKILL.md", readme)
+
+    def test_workbench_handoff_is_documented(self):
+        readme = read(ROOT / "README.md")
+        self.assertIn("https://global.jikeyan.cn/en/workbench/", readme)
+        self.assertIn(".jikeyan.json", readme)
+        self.assertIn("save_doi", readme)
+        body = read(ROOT / "skills" / "jikeyan-scholar-workbench-workflow" / "SKILL.md")
+        self.assertIn("save_doi", body)
+        self.assertIn(".jikeyan.json", body)
 
 
 # -------------------------------------------------------------------------- compliance
