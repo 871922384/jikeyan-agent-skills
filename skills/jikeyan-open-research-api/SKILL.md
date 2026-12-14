@@ -1,6 +1,6 @@
 ---
 name: jikeyan-open-research-api
-description: Call the Jikeyan zero-auth public research REST API directly from Python, TypeScript/Node or curl: 750,000 open-access biomedical papers with BibTeX/RIS export, 30,956 NLM MeSH descriptors with PubMed query generation, 27,063 deduplicated OA journals, and sample-size, 2x2 diagnostic and GRADE risk calculators. Use when a script, notebook or agent needs structured literature or methodology data without a key, account or scraping. Triggers include Jikeyan API, 公开科研 API, 免鉴权 API, OA 文献 API, MeSH API, BibTeX API and 样本量 API. Reference data only, not medical advice.
+description: "Call the Jikeyan zero-auth public research REST API directly from Python, TypeScript/Node or curl: 750,000 open-access biomedical papers with BibTeX/RIS export, 30,956 NLM MeSH descriptors with PubMed query generation, 27,063 deduplicated OA journals, and sample-size, 2x2 diagnostic and GRADE risk calculators. Use when a script, notebook or agent needs structured literature or methodology data without a key, account or scraping. Triggers include Jikeyan API, 公开科研 API, 免鉴权 API, OA 文献 API, MeSH API, BibTeX API and 样本量 API. Reference data only, not medical advice."
 license: MIT
 ---
 

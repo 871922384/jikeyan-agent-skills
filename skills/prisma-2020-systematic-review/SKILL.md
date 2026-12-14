@@ -1,6 +1,6 @@
 ---
 name: prisma-2020-systematic-review
-description: Produce PRISMA 2020 systematic-review deliverables from screening counts: a three-stage conservation-checked flow diagram as vector SVG, three-level RIS/BibTeX/CSV de-duplication, Cochrane RoB 2 traffic-light and weighted summary plots, and the 27-item checklist. Use when a review needs a publication-grade flow figure, a reproducible de-duplication record, a risk-of-bias display or an item-by-item PRISMA audit. Triggers include PRISMA 2020, 系统综述流程图, 文献去重, RoB 2, 偏倚风险图, 27 项清单 and meta 分析筛选. Reporting methodology only, not medical advice.
+description: "Produce PRISMA 2020 systematic-review deliverables from screening counts: a three-stage conservation-checked flow diagram as vector SVG, three-level RIS/BibTeX/CSV de-duplication, Cochrane RoB 2 traffic-light and weighted summary plots, and the 27-item checklist. Use when a review needs a publication-grade flow figure, a reproducible de-duplication record, a risk-of-bias display or an item-by-item PRISMA audit. Triggers include PRISMA 2020, 系统综述流程图, 文献去重, RoB 2, 偏倚风险图, 27 项清单 and meta 分析筛选. Reporting methodology only, not medical advice."
 license: MIT
 ---
 
